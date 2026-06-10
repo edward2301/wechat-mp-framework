@@ -1,0 +1,441 @@
+/* ============================================================
+   Utilities — 通用工具类（禁止在 JS 中写 inline style）
+   ============================================================ */
+
+/* ─── Spacing ─── */
+.u-mb-8  { margin-bottom: 8px; }
+.u-mb-12 { margin-bottom: 12px; }
+.u-mb-16 { margin-bottom: 16px; }
+.u-mt-4  { margin-top: 4px; }
+.u-mt-8  { margin-top: 8px; }
+.u-mt-12 { margin-top: 12px; }
+.u-mt-16 { margin-top: 16px; }
+.u-mt-24 { margin-top: 24px; }
+
+/* ─── Flex Layout ─── */
+.u-flex       { display: flex; }
+.u-flex-8     { display: flex; gap: 8px; }
+.u-flex-12    { display: flex; gap: 12px; }
+.u-flex-wrap  { flex-wrap: wrap; }
+.u-flex-center { display: flex; align-items: center; gap: 8px; }
+.u-flex-1     { flex: 1; }
+
+/* ─── Text ─── */
+.u-text-11 { font-size: 11px; }
+.u-text-12 { font-size: 12px; }
+.u-text-13 { font-size: 13px; }
+.u-text-14 { font-size: 14px; }
+.u-text-15 { font-size: 15px; }
+.u-text-center  { text-align: center; }
+.u-text-right   { text-align: right; }
+.u-text-muted   { color: var(--text-muted); }
+.u-text-danger  { color: var(--danger); }
+.u-text-secondary { color: var(--text-secondary); }
+.u-text-primary { color: var(--text-primary); }
+.u-text-subtle  { color: var(--text); }
+.u-font-mono  { font-family: monospace; }
+.u-font-500   { font-weight: 500; }
+.u-font-600   { font-weight: 600; }
+.u-nowrap     { white-space: nowrap; }
+.u-break-all  { word-break: break-all; }
+
+/* ─── Text Ellipsis ─── */
+.u-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ─── Widths (max-width) ─── */
+.u-maxw-120 { max-width: 120px; }
+.u-maxw-150 { max-width: 150px; }
+.u-maxw-160 { max-width: 160px; }
+.u-maxw-180 { max-width: 180px; }
+.u-maxw-200 { max-width: 200px; }
+.u-maxw-260 { max-width: 260px; }
+.u-maxw-280 { max-width: 280px; }
+.u-maxw-300 { max-width: 300px; }
+.u-maxw-320 { max-width: 320px; }
+
+/* ─── Widths (fixed) ─── */
+.u-w-80  { width: 80px; }
+.u-w-90  { width: 90px; }
+.u-w-110 { width: 110px; }
+.u-w-140 { width: 140px; }
+.u-w-200 { width: 200px; }
+
+/* ─── Padding ─── */
+.u-p-12 { padding: 12px; }
+.u-p-16 { padding: 16px; }
+.u-p-20 { padding: 20px; }
+.u-p-6-0 { padding: 6px 0; }
+
+/* ─── Section Title ─── */
+.section-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 20px 0 12px;
+  color: var(--text);
+}
+
+/* ─── Section Subtitle ─── */
+.section-subtitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* ─── Result / Empty State ─── */
+.result-text {
+  padding: 12px;
+  color: var(--text-muted);
+}
+.result-error {
+  padding: 12px;
+  color: var(--danger);
+}
+.result-empty {
+  padding: 16px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* ─── Code Block / JSON Preview ─── */
+.code-preview {
+  background: #f8fafc;
+  padding: 8px;
+  border-radius: 4px;
+}
+.code-preview-sm {
+  font-size: 11px;
+  max-height: 150px;
+  overflow: auto;
+  background: #f8fafc;
+  padding: 8px;
+  border-radius: 4px;
+}
+.code-preview-lg {
+  font-size: 11px;
+  max-height: 200px;
+  overflow: auto;
+  background: #f8fafc;
+  padding: 8px;
+  border-radius: 4px;
+}
+
+/* ─── Cursor ─── */
+.u-cursor-pointer { cursor: pointer; }
+
+/* ─── Misc ─── */
+.u-display-ib { display: inline-block; }
+.u-resize-none { resize: none; }
+.u-bg-slate    { background: #f1f5f9; color: #94a3b8; }
+
+/* ─── Additional spacing ─── */
+.u-mb-20 { margin-bottom: 20px; }
+
+/* ─── Table empty (large) ─── */
+.table-empty-lg {
+  text-align: center;
+  padding: 48px;
+  color: var(--text-muted);
+}
+.empty-icon-lg {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+.empty-subtitle {
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.section-title-compact {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+  color: var(--text);
+}
+
+/* ─── Filter select (compact inline) ─── */
+.filter-select {
+  padding: 7px 12px;
+  font-size: 13px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  background: var(--bg-card);
+}
+.filter-select-inline {
+  width: auto;
+  display: inline-block;
+}
+
+/* ─── Chart grid ─── */
+.chart-grid-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.chart-empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.chart-error-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--color-danger);
+  font-size: 13px;
+}
+
+/* ─── Code inline (compact monospace) ─── */
+.code-inline {
+  font-size: 11px;
+}
+
+/* ─── Media count bar ─── */
+.media-count-bar {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+/* ─── Template field color input ─── */
+.field-color-input {
+  max-width: 100px;
+}
+.hide-input { display: none; }
+.pagination-ellipsis { border: none; cursor: default; }
+.disabled-text { cursor: default; }
+.expand-icon-hidden { visibility: hidden; }
+
+/* ─── Grid ─── */
+.u-grid-col-full { grid-column: 1 / -1; }
+
+/* ─── Form inline label / checkbox row ─── */
+.form-check-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  padding-top: 8px;
+}
+
+/* ─── Additional Spacing ─── */
+.u-mb-4  { margin-bottom: 4px; }
+.u-mr-8  { margin-right: 8px; }
+.u-mr-12 { margin-right: 12px; }
+
+/* ─── Additional Flex Layout ─── */
+.u-flex-16          { display: flex; gap: 16px; }
+.u-flex-col         { flex-direction: column; }
+.u-flex-align-center { align-items: center; }
+.u-flex-justify-center { justify-content: center; }
+
+/* ─── Background ─── */
+.u-bg-white    { background: #fff; }
+.u-bg-code     { background: var(--bg-code, #f8fafc); }
+
+/* ─── Border Radius ─── */
+.u-rounded-4   { border-radius: 4px; }
+.u-rounded-6   { border-radius: 6px; }
+
+/* ─── Position ─── */
+.u-sticky-top  { position: sticky; top: 0; z-index: 100; }
+
+/* ─── Overflow ─── */
+.u-overflow-auto { overflow: auto; }
+
+/* ─── Border ─── */
+.u-border-none { border: none; }
+
+/* ─── Transition ─── */
+.u-transition-default { transition: 0.3s ease; }
+
+/* ─── Transform ─── */
+.u-rotate-90  { transform: rotate(90deg); }
+
+/* ─── Border color ─── */
+.u-border-danger { border-color: var(--danger); }
+
+/* ─── Spacing extra ─── */
+.u-mb-14 { margin-bottom: 14px; }
+
+/* ─── Flex with gap 4px ─── */
+.u-flex-4 { display: flex; gap: 4px; }
+
+/* ─── Display ─── */
+.u-hidden { display: none !important; }
+
+/* ─── Opacity ─── */
+.u-opacity-30 { opacity: 0.3; }
+.u-cursor-not-allowed { cursor: not-allowed; }
+
+/* ─── Body scroll lock ─── */
+.body-lock { overflow: hidden !important; }
+
+/* ─── Divider ─── */
+.divider {
+  margin: 16px 0;
+  border: none;
+  border-top: 1px solid var(--border);
+}
+
+/* ─── Card section with box shadow reset ─── */
+.card-flat {
+  padding: 16px;
+  box-shadow: none;
+  border: 1px solid var(--border);
+}
+
+/* ─── Detail row label ─── */
+.detail-label {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+
+/* ─── Inline label for form rows ─── */
+.inline-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* ─── Required marker ─── */
+.label-required { color: var(--color-danger); font-size: 11px; }
+.label-optional { color: var(--text-tertiary); font-size: 11px; }
+
+/* ─── Margin 0 ─── */
+.u-mb-0 { margin-bottom: 0; }
+
+/* ─── Flex center large gap ─── */
+.u-flex-center-lg { display: flex; gap: 16px; justify-content: center; }
+
+/* ─── Toast exit animation ─── */
+.toast-exit {
+  opacity: 0;
+  transform: translateX(100%);
+  transition: 0.3s ease;
+}
+
+/* ─── System page modules ─── */
+.sys-sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+}
+.sys-section-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+.sys-section-subtitle {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.sys-grid-auto {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 12px;
+}
+.sys-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+}
+.sys-badge {
+  font-size: 12px;
+  background: #f1f5f9;
+  padding: 2px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.sys-ellipsis {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.sys-empty-row {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 30px;
+}
+
+/* ─── Media module ─── */
+.media-empty-hint {
+  text-align: center;
+  padding: 60px 0;
+  color: var(--text-tertiary);
+  font-size: 14px;
+}
+.media-error-overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  font-size: 16px;
+}
+
+.media-error-text {
+  margin: 0;
+}
+
+.media-retry-btn {
+  display: inline-block;
+  padding: 10px 24px;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.media-retry-btn:hover {
+  background: var(--primary-dark);
+}
+
+/* ─── Dashboard chart areas ─── */
+.dash-chart-area { min-height: 240px; }
+.dash-chart-large { min-height: 400px; }
+
+/* ─── Inline edit input ─── */
+.edit-inline-input {
+  font-size: 12px;
+  font-family: inherit;
+  width: 110px;
+  padding: 2px 4px;
+  border: 1px solid var(--primary);
+  border-radius: 4px;
+  outline: none;
+  background: #fff;
+}
+.edit-inline-desc-input {
+  font-size: 12px;
+  font-family: inherit;
+  width: 100%;
+  padding: 2px 4px;
+  border: 1px solid var(--primary);
+  border-radius: 4px;
+  outline: none;
+  background: #fff;
+  box-sizing: border-box;
+}

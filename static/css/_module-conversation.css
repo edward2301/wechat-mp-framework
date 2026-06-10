@@ -1,0 +1,187 @@
+/* ============================================================
+   Module: Conversation — 客服对话管理
+   ============================================================ */
+
+/* Priority Markers */
+.conv-priority {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  background: var(--bg-muted);
+  color: var(--text-secondary);
+}
+
+.conv-priority-high {
+  background: var(--color-warning-light);
+  color: var(--color-warning);
+}
+
+.conv-priority-urgent {
+  background: var(--color-danger-light);
+  color: var(--color-danger);
+}
+
+/* Exception Level Markers */
+.exc-level {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  background: var(--bg-muted);
+  color: var(--text-secondary);
+}
+
+.exc-level-high {
+  background: var(--color-danger-light);
+  color: var(--color-danger);
+}
+
+.exc-level-medium {
+  background: var(--color-warning-light);
+  color: var(--color-warning);
+}
+
+/* Message List (inside drawer) */
+.conv-message-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 16px;
+}
+
+.conv-message-item {
+  max-width: 75%;
+  padding: 12px 16px;
+  border-radius: var(--radius-lg);
+  font-size: 14px;
+  line-height: 1.6;
+  position: relative;
+  animation: fadeIn var(--transition-fast) ease;
+}
+
+.conv-message-item.user {
+  align-self: flex-start;
+  background: var(--bg-muted);
+  border-bottom-left-radius: var(--radius-xs);
+}
+
+.conv-message-item.staff {
+  align-self: flex-end;
+  background: var(--color-primary-light);
+  border-bottom-right-radius: var(--radius-xs);
+}
+
+.conv-msg-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.conv-msg-sender {
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.conv-msg-type {
+  font-size: 10px;
+  padding: 2px 6px;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: var(--radius-xs);
+}
+
+.conv-msg-time {
+  margin-left: auto;
+}
+
+.conv-msg-body {
+  color: var(--text-primary);
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.conv-msg-media {
+  margin-top: 8px;
+}
+
+.conv-msg-link {
+  margin-top: 8px;
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.02);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+}
+
+/* Reply Area (bottom of drawer) */
+.conv-reply-area {
+  border-top: 1px solid var(--border-light);
+  padding: 16px 24px;
+  background: var(--bg-card);
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   Module: Location — 地理位置管理
+   ============================================================ */
+
+.loc-user-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  max-width: 520px;
+}
+
+.loc-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.loc-user-card .detail-row {
+  display: flex;
+  align-items: baseline;
+  padding: 6px 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.loc-user-card .detail-label {
+  width: 90px;
+  flex-shrink: 0;
+  color: var(--text-tertiary);
+  font-size: 13px;
+}
+
+.loc-user-card .detail-value {
+  color: var(--text-primary);
+  word-break: break-all;
+}
+
+/* Cleanup Result */
+.loc-cleanup-result {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  background: var(--color-success-light);
+  border: 1px solid #bbf7d0;
+  border-radius: var(--radius-lg);
+  font-size: 14px;
+  color: #166534;
+}
+
+/* ─── Conversation media image ─── */
+.conv-media-img {
+  max-height: 150px;
+}

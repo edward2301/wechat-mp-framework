@@ -1,0 +1,23 @@
+<div class="menu-tree-node">
+  <div class="menu-tree-node-header">
+    {{#hasChildren}}
+    <span class="expand-icon expanded">▶</span>
+    {{/hasChildren}}
+    {{^hasChildren}}
+    <span class="expand-icon" style="visibility:hidden;">▶</span>
+    {{/hasChildren}}
+    <span class="node-icon">{{icon}}</span>
+    <span class="node-name">{{menuName}}</span>
+    <span class="node-type-badge">{{typeLabel}}</span>
+    <div class="node-actions">
+      <button class="btn btn-text btn-sm" data-menu-action="addchild" data-id="{{id}}" title="添加子菜单">+ 子菜单</button>
+      <button class="btn btn-text btn-sm" data-menu-action="edit" data-id="{{id}}" title="编辑">✏️</button>
+      <button class="btn btn-text btn-sm danger" data-menu-action="delete" data-id="{{id}}" data-name="{{escapeName}}" title="删除">🗑️</button>
+    </div>
+  </div>
+  {{#hasChildren}}
+  <div class="menu-tree-children" style="display:block;">
+    <!-- 子菜单由JS渲染 -->
+  </div>
+  {{/hasChildren}}
+</div>

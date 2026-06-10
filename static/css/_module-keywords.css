@@ -1,0 +1,376 @@
+/* ============================================================
+   Module: Keywords — 关键词回复管理
+   ============================================================ */
+
+/* -----------------------------------------------
+   Keyword Toolbar & Search
+   ----------------------------------------------- */
+.keyword-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-light);
+  flex-wrap: wrap;
+}
+
+.keyword-toolbar .search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 280px;
+}
+
+.keyword-toolbar .search-box .form-control {
+  max-width: 260px;
+}
+
+.keyword-toolbar .filter-select {
+  min-width: 110px;
+  padding: 8px 12px;
+  font-size: 13px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  cursor: pointer;
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.keyword-toolbar .filter-select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+/* -----------------------------------------------
+   Keyword Table
+   ----------------------------------------------- */
+.keyword-table-container {
+  overflow-x: auto;
+}
+
+/* Keyword row: reply type indicator */
+.keyword-reply-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-muted);
+  font-size: 14px;
+  margin-right: 6px;
+  flex-shrink: 0;
+}
+
+/* Keyword text content preview */
+.keyword-content-preview {
+  max-width: 220px;
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
+
+/* Hit count styling */
+.keyword-hit-count {
+  font-weight: 600;
+  color: var(--color-primary);
+  font-size: 14px;
+}
+
+.keyword-hit-count.zero {
+  color: var(--text-tertiary);
+  font-weight: 400;
+}
+
+/* -----------------------------------------------
+   Table Status Column — Toggle Switch
+   ----------------------------------------------- */
+.keyword-table-col-status {
+  text-align: center;
+}
+
+/* -----------------------------------------------
+   Table Actions
+   ----------------------------------------------- */
+.keyword-table-col-actions {
+  white-space: nowrap;
+  text-align: right;
+  min-width: 110px;
+}
+
+.keyword-table-col-actions .btn-text {
+  color: var(--color-primary);
+  font-size: 12px;
+  padding: 4px 8px;
+}
+
+.keyword-table-col-actions .btn-text.danger {
+  color: var(--color-danger);
+}
+
+/* -----------------------------------------------
+   Empty state — keyword specific
+   ----------------------------------------------- */
+.keyword-empty-hint {
+  color: var(--text-tertiary);
+  font-size: 13px;
+  margin-top: 8px;
+  line-height: 1.6;
+}
+
+.keyword-empty-guide {
+  text-align: center;
+  padding: 48px 24px;
+}
+
+.keyword-empty-guide .empty-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.keyword-empty-guide .empty-text {
+  font-size: 15px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+/* -----------------------------------------------
+   Keyword Form — Reply Type Fields
+   ----------------------------------------------- */
+.kw-type-fields {
+  transition: opacity var(--transition-base);
+}
+
+.kw-type-fields.u-hidden {
+  display: none;
+}
+
+/* Reply type selector enhancement */
+#field_reply_type {
+  font-size: 14px;
+  padding: 10px 14px;
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+}
+
+/* Media ID field hint */
+.kw-media-id-hint {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* -----------------------------------------------
+   Character Counter
+   ----------------------------------------------- */
+.counter-ok {
+  color: var(--color-success);
+  font-weight: 500;
+}
+
+.counter-warn {
+  color: var(--color-danger);
+  font-weight: 600;
+}
+
+/* -----------------------------------------------
+   Feature guide inline hint
+   ----------------------------------------------- */
+.keyword-feature-guide {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--bg-muted);
+  border-radius: var(--radius-md);
+  margin-top: 12px;
+  border: 1px solid var(--border-light);
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.keyword-feature-guide .guide-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* -----------------------------------------------
+   Match Type Quick Indicator
+   ----------------------------------------------- */
+.match-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: var(--radius-full);
+  text-align: center;
+}
+
+.match-badge.exact {
+  background: var(--color-info-light);
+  color: var(--color-info);
+}
+
+.match-badge.fuzzy {
+  background: var(--color-warning-light);
+  color: var(--color-warning);
+}
+
+/* -----------------------------------------------
+   Pagination Bar Integration
+   ----------------------------------------------- */
+.keyword-pagination-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  border-top: 1px solid var(--border-light);
+  background: var(--bg-muted);
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.keyword-pagination-bar .pagination-info {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.keyword-pagination-bar .pagination-info strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* -----------------------------------------------
+   Test Panel — Keyword specific
+   ----------------------------------------------- */
+.keyword-test-panel {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elevation-1);
+  padding: 20px 24px;
+  margin-top: 20px;
+  border: 1px solid var(--border-light);
+}
+
+.keyword-test-panel .test-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.keyword-test-panel .test-header .icon {
+  font-size: 18px;
+}
+
+.keyword-test-panel .test-header .title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.keyword-test-panel .test-input-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.keyword-test-panel .test-input-row .form-control {
+  flex: 1;
+  max-width: 400px;
+  padding: 10px 14px;
+  font-size: 14px;
+}
+
+.keyword-test-result {
+  margin-top: 14px;
+  padding: 16px;
+  background: var(--bg-muted);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+}
+
+.keyword-test-result .result-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.keyword-test-result .result-header.matched {
+  color: var(--color-success);
+}
+
+.keyword-test-result .result-header.not-matched {
+  color: var(--color-danger);
+}
+
+.keyword-test-result .result-row {
+  display: flex;
+  padding: 6px 0;
+  font-size: 13px;
+  border-bottom: 1px dashed var(--border-light);
+}
+
+.keyword-test-result .result-row:last-child {
+  border-bottom: none;
+}
+
+.keyword-test-result .result-label {
+  width: 80px;
+  flex-shrink: 0;
+  color: var(--text-tertiary);
+  font-weight: 500;
+}
+
+.keyword-test-result .result-value {
+  flex: 1;
+  color: var(--text-primary);
+  word-break: break-all;
+}
+
+/* -----------------------------------------------
+   Responsive
+   ----------------------------------------------- */
+@media (max-width: 768px) {
+  .keyword-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .keyword-toolbar .search-box {
+    flex-direction: column;
+    min-width: unset;
+  }
+
+  .keyword-toolbar .search-box .form-control {
+    max-width: 100%;
+  }
+
+  .keyword-test-panel .test-input-row {
+    flex-direction: column;
+  }
+
+  .keyword-test-panel .test-input-row .form-control {
+    max-width: 100%;
+  }
+
+  .keyword-pagination-bar {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+}

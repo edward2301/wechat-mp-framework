@@ -1,0 +1,77 @@
+/* ============================================================
+   Pagination — 分页组件
+   ============================================================ */
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+}
+
+.pagination-hide {
+  display: none;
+}
+
+.pagination .page-btn {
+  min-width: 40px;
+  height: 40px;
+  padding: 0 var(--space-2);
+  font-size: 14px;
+  font-weight: 400;
+  font-family: var(--font-sans);
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pagination .page-btn:hover:not(.active):not(:disabled) {
+  background: var(--sidebar-bg-hover);
+  color: var(--md-primary);
+}
+
+.pagination .page-btn.active {
+  background: var(--md-primary);
+  color: white;
+  font-weight: 500;
+}
+
+.pagination .page-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.pagination .page-info {
+  margin-left: var(--space-4);
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+/* Pagination Bar (info + buttons container) */
+.pagination-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-5);
+  border-top: 1px solid var(--border-light);
+  background: var(--bg-muted);
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.pagination-info {
+  font-size: 13px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.pagination-info strong {
+  color: var(--text-primary);
+  font-weight: 500;
+}

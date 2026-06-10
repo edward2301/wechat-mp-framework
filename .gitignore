@@ -1,0 +1,42 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test binary
+*.test
+
+# Output
+*.out
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build output
+wechat-mp-framework
+
+# Logs
+logs/
+*.log
+
+# Test reports
+tests/reports/
+
+# Reports
+reports/
+
+# Bee config
+bee.json
+
+# Air tmp
+tmp/

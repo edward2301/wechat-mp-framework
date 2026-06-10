@@ -1,0 +1,35 @@
+<div class="page-header">
+  <div class="page-title">系统用户</div>
+  <button class="btn btn-primary" id="btnCreateUser">+ 新建用户</button>
+</div>
+<div class="table-toolbar">
+  <div class="search-box">
+    <input type="text" id="userSearchInput" placeholder="搜索用户名/昵称/邮箱..." value="{{keyword}}">
+    <select id="userStatusFilter">
+      <option value="">全部状态</option>
+      <option value="active" {{#isActive}}selected{{/isActive}}>启用</option>
+      <option value="disabled" {{#isDisabled}}selected{{/isDisabled}}>禁用</option>
+    </select>
+    <button class="btn btn-outline" id="userSearchBtn">搜索</button>
+  </div>
+</div>
+<div class="table-wrapper">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>用户名</th>
+        <th>昵称</th>
+        <th>邮箱</th>
+        <th>角色</th>
+        <th>状态</th>
+        <th>创建时间</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody id="userTableBody">
+      <!-- 由JS动态渲染 -->
+    </tbody>
+  </table>
+  <div class="pagination" id="userPagination"></div>
+</div>

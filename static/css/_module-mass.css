@@ -1,0 +1,457 @@
+/* ============================================================
+   Module: Mass — 群发消息管理
+   ============================================================ */
+
+/* -----------------------------------------------
+   Mass Stats Bar
+   ----------------------------------------------- */
+.mass-stats-bar {
+  margin-bottom: 20px;
+}
+
+.mass-stats-bar .stats-item {
+  transition: all var(--transition-base);
+}
+
+.mass-stats-bar .stats-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--elevation-2);
+}
+
+/* Stat value coloring */
+.mass-stats-bar .stats-num.primary {
+  color: var(--color-primary);
+}
+
+.mass-stats-bar .stats-num.info {
+  color: var(--color-info);
+}
+
+.mass-stats-bar .stats-num.warning {
+  color: var(--color-warning);
+}
+
+/* -----------------------------------------------
+   Mass Toolbar
+   ----------------------------------------------- */
+.mass-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border-light);
+  flex-wrap: wrap;
+}
+
+.mass-toolbar .toolbar-left {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.mass-toolbar .toolbar-right {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.mass-toolbar .speed-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  padding: 4px 10px;
+  background: var(--bg-muted);
+  border-radius: var(--radius-full);
+}
+
+/* -----------------------------------------------
+   Mass Table
+   ----------------------------------------------- */
+.mass-table-container {
+  overflow-x: auto;
+}
+
+/* Content preview in table */
+.mass-content-preview {
+  max-width: 200px;
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+  font-size: 13px;
+}
+
+/* Send ratio column */
+.mass-send-ratio {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.mass-send-ratio .success-count {
+  color: var(--color-success);
+  font-weight: 600;
+}
+
+.mass-send-ratio .total-count {
+  color: var(--text-tertiary);
+}
+
+/* Table action buttons */
+.mass-table-actions {
+  display: flex;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.mass-table-actions .btn-text {
+  font-size: 12px;
+  padding: 4px 8px;
+  color: var(--text-secondary);
+  transition: color var(--transition-fast);
+}
+
+.mass-table-actions .btn-text:hover {
+  color: var(--color-primary);
+}
+
+.mass-table-actions .btn-text.danger {
+  color: var(--color-danger);
+}
+
+.mass-table-actions .btn-text.danger:hover {
+  color: var(--color-danger);
+  background: var(--color-danger-light);
+  border-radius: var(--radius-sm);
+}
+
+/* -----------------------------------------------
+   Mass Section (Form builder)
+   ----------------------------------------------- */
+.mass-section {
+  margin-bottom: 18px;
+}
+
+.mass-section-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.mass-section-label .section-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.mass-section-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+/* -----------------------------------------------
+   Mass Type Selection
+   ----------------------------------------------- */
+.mass-type-select {
+  margin-bottom: 20px;
+}
+
+.mass-type-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+/* -----------------------------------------------
+   Mass Send Range
+   ----------------------------------------------- */
+.mass-range-select {
+  margin-bottom: 20px;
+}
+
+.mass-range-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+.mass-range-row {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.mass-range-row .form-group {
+  flex: 1;
+  min-width: 180px;
+}
+
+/* Checkbox row */
+.mass-check-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  padding-top: 8px;
+  color: var(--text-secondary);
+}
+
+.mass-check-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+/* -----------------------------------------------
+   Mass Detail Modal
+   ----------------------------------------------- */
+.mass-detail-header {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mass-detail-body {
+  display: grid;
+  gap: 0;
+}
+
+.mass-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.mass-info-row {
+  display: flex;
+  padding: 10px 14px;
+  background: var(--bg-muted);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  font-size: 13px;
+}
+
+.mass-info-row.full {
+  grid-column: 1 / -1;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mass-info-row .info-label {
+  width: 70px;
+  flex-shrink: 0;
+  color: var(--text-tertiary);
+  font-weight: 500;
+  font-size: 12px;
+}
+
+.mass-info-row .info-value {
+  flex: 1;
+  color: var(--text-primary);
+  word-break: break-all;
+}
+
+.mass-info-row.full .info-value {
+  padding: 8px 12px;
+  background: var(--bg-card);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  border: 1px solid var(--border-light);
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.mass-info-value-sm {
+  font-size: 11px;
+  font-family: var(--font-mono);
+}
+
+.mass-info-value-danger {
+  color: var(--color-danger);
+}
+
+/* -----------------------------------------------
+   Mass Send Count Highlight
+   ----------------------------------------------- */
+.mass-send-count {
+  font-weight: 700;
+  color: var(--color-success);
+  font-size: 15px;
+}
+
+/* -----------------------------------------------
+   Mass Content Editor
+   ----------------------------------------------- */
+.mass-content-editor {
+  margin-bottom: 16px;
+}
+
+.mass-content-editor textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 14px;
+  font-size: 14px;
+  line-height: 1.6;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  resize: vertical;
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.mass-content-editor textarea:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+.mass-content-editor .editor-hint {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Media ID field for non-text */
+.mass-media-id-field {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.mass-media-id-field .form-control {
+  flex: 1;
+}
+
+/* -----------------------------------------------
+   Mass Summary / Preview Step
+   ----------------------------------------------- */
+.mass-summary {
+  padding: 16px 0;
+}
+
+.mass-summary .summary-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 14px;
+}
+
+.mass-summary .summary-card {
+  padding: 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+}
+
+.mass-summary .summary-row {
+  display: flex;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 13px;
+}
+
+.mass-summary .summary-row:last-child {
+  border-bottom: none;
+}
+
+.mass-summary .summary-label {
+  width: 80px;
+  flex-shrink: 0;
+  color: var(--text-tertiary);
+  font-weight: 500;
+}
+
+.mass-summary .summary-value {
+  flex: 1;
+  color: var(--text-primary);
+  word-break: break-all;
+}
+
+.mass-summary .summary-content {
+  margin-top: 8px;
+  padding: 12px 16px;
+  background: var(--bg-muted);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  white-space: pre-wrap;
+  line-height: 1.6;
+  max-height: 200px;
+  overflow-y: auto;
+  border: 1px solid var(--border-light);
+}
+
+/* -----------------------------------------------
+   Recall Button State
+   ----------------------------------------------- */
+.mass-recall-btn {
+  font-size: 12px;
+  color: var(--color-danger) !important;
+  padding: 3px 8px;
+  border: 1px solid var(--color-danger-light);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.mass-recall-btn:hover {
+  background: var(--color-danger-light);
+}
+
+/* -----------------------------------------------
+   Responsive
+   ----------------------------------------------- */
+@media (max-width: 768px) {
+  .mass-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mass-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mass-range-row {
+    flex-direction: column;
+  }
+
+  .mass-summary .summary-card {
+    padding: 14px;
+  }
+
+  .mass-content-editor textarea {
+    min-height: 100px;
+  }
+}

@@ -1,0 +1,87 @@
+<!--
+  模板消息页面模板
+  支持模板管理、行业设置、消息发送（含小程序跳转）、发送历史查看
+-->
+<div class="page-header">
+  <h2 class="page-title">模板消息</h2>
+</div>
+
+<!-- 所属行业 -->
+<div class="card u-mb-16">
+  <div class="u-flex-8 u-mb-8">
+    <span style="font-weight:600;">所属行业</span>
+    <span id="industryDisplay" style="margin-left:12px;color:#666;"></span>
+    <button class="btn btn-text btn-sm" id="industryEditBtn" style="margin-left:8px;">修改</button>
+  </div>
+</div>
+
+<!-- 模板管理 -->
+<div class="card u-mb-16">
+  <div class="table-toolbar">
+    <div class="search-box">
+      <input type="text" id="templateShortId" placeholder="模板短ID (如 TM00015)" class="form-control u-w-200">
+      <button class="btn btn-primary" id="templateAddBtn">添加模板</button>
+      <button class="btn btn-outline" id="templateSyncBtn">同步到本地</button>
+    </div>
+    <div class="u-flex-8">
+      <button class="btn btn-outline btn-sm" id="templateTabLocal">本地模板</button>
+      <button class="btn btn-outline btn-sm active" id="templateTabWechat">微信模板</button>
+      <button class="btn btn-outline btn-sm" id="templateTabAvailable">可用模板</button>
+    </div>
+  </div>
+  <div id="templateListContainer"></div>
+</div>
+
+<!-- 发送模板消息 -->
+<div class="menu-toolbar">
+  <h3 class="section-title-compact">发送模板消息</h3>
+</div>
+<div class="card">
+  <div class="form-row">
+    <div class="form-group">
+      <label class="form-label">接收者 OpenID</label>
+      <input type="text" class="form-control" id="sendTouser" placeholder="用户 OpenID">
+    </div>
+    <div class="form-group">
+      <label class="form-label">模板 ID</label>
+      <select class="form-control" id="sendTemplateId">
+        <option value="">请先加载本地模板</option>
+      </select>
+    </div>
+  </div>
+  <div class="form-group">
+    <label class="form-label">跳转URL（可选）</label>
+    <input type="text" class="form-control" id="sendUrl" placeholder="https://...">
+  </div>
+  <div class="form-row">
+    <div class="form-group">
+      <label class="form-label">小程序 AppID（可选）</label>
+      <input type="text" class="form-control" id="sendMiniAppid" placeholder="跳转小程序的 AppID">
+    </div>
+    <div class="form-group">
+      <label class="form-label">小程序页面路径（可选）</label>
+      <input type="text" class="form-control" id="sendMiniPagepath" placeholder="跳转小程序的页面路径">
+    </div>
+  </div>
+  <div class="form-group">
+    <label class="form-label">模板数据</label>
+    <div id="templateDataFields" class="template-fields">
+      <!-- 由JS动态渲染字段行 -->
+    </div>
+    <button class="btn btn-outline btn-sm" id="addFieldBtn">+ 添加字段</button>
+  </div>
+  <div class="u-flex-8 u-mt-12">
+    <button class="btn btn-primary" id="sendTemplateBtn">发送</button>
+    <button class="btn btn-outline" id="batchSendBtn" style="margin-left:8px;">批量发送</button>
+  </div>
+  <div id="sendResult" class="u-mt-12"></div>
+</div>
+
+<!-- 发送历史 -->
+<div class="menu-toolbar u-mt-24">
+  <h3 class="section-title-compact">发送历史</h3>
+</div>
+<div class="card">
+  <div id="historyContainer"></div>
+  <div class="pagination" id="historyPagination"></div>
+</div>

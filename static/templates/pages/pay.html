@@ -1,0 +1,228 @@
+<!--
+  支付管理页面模板
+  Tab 切换布局：订单管理 / 退款管理 / 转账记录 / 分账管理
+-->
+<div class="page-header">
+  <h2 class="page-title">支付管理</h2>
+  <span class="page-subtitle">微信支付订单、退款、转账与分账管理</span>
+</div>
+
+<div class="pay-tabs" id="payTabs">
+  <button class="pay-tab {{#isOrders}}active{{/isOrders}}" data-tab="orders">订单管理</button>
+  <button class="pay-tab {{#isRefunds}}active{{/isRefunds}}" data-tab="refunds">退款管理</button>
+  <button class="pay-tab {{#isTransfers}}active{{/isTransfers}}" data-tab="transfers">转账记录</button>
+  <button class="pay-tab {{#isProfitsharing}}active{{/isProfitsharing}}" data-tab="profitsharing">分账管理</button>
+</div>
+
+<!-- 订单管理 -->
+<div class="pay-tab-content" id="payTabOrders">
+  <div class="pay-section">
+    <div class="pay-section-title" data-section="createOrder">
+      <span>创建订单</span>
+      <span class="pay-section-icon">▾</span>
+    </div>
+    <div class="pay-section-body" id="createOrderBody">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>订单描述</label>
+          <input class="form-control" type="text" id="field_orderBody" placeholder="商品描述">
+        </div>
+        <div class="form-group">
+          <label>商户订单号</label>
+          <input class="form-control" type="text" id="field_outTradeNo" placeholder="内部订单号">
+        </div>
+        <div class="form-group">
+          <label>金额（分）</label>
+          <input class="form-control" type="number" id="field_totalFee" placeholder="单位为分">
+        </div>
+        <div class="form-group">
+          <label>用户 OpenID</label>
+          <input class="form-control" type="text" id="field_openid" placeholder="微信用户 OpenID">
+        </div>
+        <div class="form-group">
+          <label>通知地址</label>
+          <input class="form-control" type="text" id="field_notifyUrl" placeholder="支付结果回调 URL">
+        </div>
+      </div>
+      <button class="btn btn-primary" id="btnCreateOrder">统一下单</button>
+    </div>
+  </div>
+
+  <div class="pay-section">
+    <div class="pay-section-title" data-section="queryOrder">
+      <span>查询订单</span>
+      <span class="pay-section-icon">▾</span>
+    </div>
+    <div class="pay-section-body" id="queryOrderBody">
+      <div class="form-inline">
+        <input class="form-control" type="text" id="field_queryOrderId" placeholder="商户订单号">
+        <button class="btn btn-outline" id="btnQueryOrder">查询</button>
+        <button class="btn btn-outline" id="btnQueryOrderByTransaction">按微信订单号查询</button>
+      </div>
+      <div id="orderResultBox" class="pay-result-box" style="display:none;"></div>
+    </div>
+  </div>
+
+  <div class="pay-section">
+    <div class="pay-section-title" data-section="closeOrder">
+      <span>关闭订单</span>
+      <span class="pay-section-icon">▾</span>
+    </div>
+    <div class="pay-section-body" id="closeOrderBody">
+      <div class="form-inline">
+        <input class="form-control" type="text" id="field_closeOrderId" placeholder="商户订单号">
+        <button class="btn btn-outline" id="btnCloseOrder">关闭订单</button>
+      </div>
+      <div id="closeOrderResultBox" class="pay-result-box" style="display:none;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 退款管理 -->
+<div class="pay-tab-content" id="payTabRefunds" style="display:none;">
+  <div class="pay-section">
+    <div class="pay-section-title" data-section="createRefund">
+      <span>申请退款</span>
+      <span class="pay-section-icon">▾</span>
+    </div>
+    <div class="pay-section-body">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>商户订单号</label>
+          <input class="form-control" type="text" id="field_refundOrderId" placeholder="原商户订单号">
+        </div>
+        <div class="form-group">
+          <label>退款单号</label>
+          <input class="form-control" type="text" id="field_outRefundNo" placeholder="退款单号">
+        </div>
+        <div class="form-group">
+          <label>订单金额（分）</label>
+          <input class="form-control" type="number" id="field_totalFeeRefund" placeholder="原订单金额">
+        </div>
+        <div class="form-group">
+          <label>退款金额（分）</label>
+          <input class="form-control" type="number" id="field_refundFee" placeholder="退款金额">
+        </div>
+      </div>
+      <button class="btn btn-primary" id="btnCreateRefund">申请退款</button>
+      <div id="refundResultBox" class="pay-result-box" style="display:none;"></div>
+    </div>
+  </div>
+
+  <div class="pay-section">
+    <div class="pay-section-title" data-section="queryRefund">
+      <span>查询退款</span>
+      <span class="pay-section-icon">▾</span>
+    </div>
+    <div class="pay-section-body">
+      <div class="form-inline">
+        <input class="form-control" type="text" id="field_queryRefundId" placeholder="退款单号">
+        <button class="btn btn-outline" id="btnQueryRefund">查询</button>
+      </div>
+      <div id="refundQueryResultBox" class="pay-result-box" style="display:none;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 转账记录 -->
+<div class="pay-tab-content" id="payTabTransfers" style="display:none;">
+  <div class="pay-section">
+    <div class="pay-section-title" data-section="createTransfer">
+      <span>企业付款到零钱</span>
+      <span class="pay-section-icon">▾</span>
+    </div>
+    <div class="pay-section-body">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>商户订单号</label>
+          <input class="form-control" type="text" id="field_partnerTradeNo" placeholder="商户订单号">
+        </div>
+        <div class="form-group">
+          <label>用户 OpenID</label>
+          <input class="form-control" type="text" id="field_transferOpenid" placeholder="收款人 OpenID">
+        </div>
+        <div class="form-group">
+          <label>金额（分）</label>
+          <input class="form-control" type="number" id="field_transferAmount" placeholder="付款金额">
+        </div>
+        <div class="form-group">
+          <label>付款说明</label>
+          <input class="form-control" type="text" id="field_transferDesc" placeholder="付款备注">
+        </div>
+      </div>
+      <button class="btn btn-primary" id="btnCreateTransfer">发起转账</button>
+      <div id="transferResultBox" class="pay-result-box" style="display:none;"></div>
+    </div>
+  </div>
+
+  <div class="pay-section">
+    <div class="pay-section-title" data-section="queryTransfer">
+      <span>查询转账</span>
+      <span class="pay-section-icon">▾</span>
+    </div>
+    <div class="pay-section-body">
+      <div class="form-inline">
+        <input class="form-control" type="text" id="field_queryTransferId" placeholder="商户订单号">
+        <button class="btn btn-outline" id="btnQueryTransfer">查询</button>
+      </div>
+      <div id="transferQueryResultBox" class="pay-result-box" style="display:none;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 分账管理 -->
+<div class="pay-tab-content" id="payTabProfitsharing" style="display:none;">
+  <div class="pay-section">
+    <div class="pay-section-title" data-section="createSharing">
+      <span>请求分账</span>
+      <span class="pay-section-icon">▾</span>
+    </div>
+    <div class="pay-section-body">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>商户订单号</label>
+          <input class="form-control" type="text" id="field_sharingOrderId" placeholder="微信订单号">
+        </div>
+        <div class="form-group">
+          <label>分账单号</label>
+          <input class="form-control" type="text" id="field_outOrderNo" placeholder="商户分账单号">
+        </div>
+        <div class="form-group">
+          <label>分账接收方</label>
+          <input class="form-control" type="text" id="field_receivers" placeholder="JSON 格式接收方列表">
+        </div>
+      </div>
+      <button class="btn btn-primary" id="btnCreateSharing">请求分账</button>
+      <div id="sharingResultBox" class="pay-result-box" style="display:none;"></div>
+    </div>
+  </div>
+
+  <div class="pay-section">
+    <div class="pay-section-title" data-section="querySharing">
+      <span>查询分账</span>
+      <span class="pay-section-icon">▾</span>
+    </div>
+    <div class="pay-section-body">
+      <div class="form-inline">
+        <input class="form-control" type="text" id="field_querySharingId" placeholder="分账单号">
+        <button class="btn btn-outline" id="btnQuerySharing">查询</button>
+      </div>
+      <div id="sharingQueryResultBox" class="pay-result-box" style="display:none;"></div>
+    </div>
+  </div>
+
+  <div class="pay-section">
+    <div class="pay-section-title" data-section="manageReceivers">
+      <span>分账接收方管理</span>
+      <span class="pay-section-icon">▾</span>
+    </div>
+    <div class="pay-section-body">
+      <div class="form-inline form-inline-wrap">
+        <button class="btn btn-primary" id="btnAddReceiver">添加接收方</button>
+        <button class="btn btn-outline" id="btnRemoveReceiver">删除接收方</button>
+        <button class="btn btn-outline" id="btnReturnSharing">分账回退</button>
+      </div>
+      <div id="receiverResultBox" class="pay-result-box" style="display:none;"></div>
+    </div>
+  </div>
+</div>

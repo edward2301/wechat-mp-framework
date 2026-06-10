@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeChat MP Framework - 微信公众号开发框架</title>
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --color-primary: #07c160;
+            --color-primary-dark: #06ad56;
+            --color-primary-light: #e6f9ee;
+            --color-danger: #dc2626;
+            --color-danger-bg: #fee8e8;
+            --color-warning: #e8910c;
+            --color-warning-bg: #fef3e2;
+            --color-info: #1a73e8;
+            --color-info-bg: #e8f0fe;
+            --color-bg: #f4f6f9;
+            --color-surface: #ffffff;
+            --color-border: #e8ecf0;
+            --color-text: #1a1a2e;
+            --color-text-secondary: #5a6474;
+            --color-text-muted: #9ca3af;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+            --shadow-lg: 0 8px 32px rgba(0,0,0,0.10);
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: var(--color-text);
+            background: var(--color-bg);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; }
+
+        /* Navbar */
+        .navbar {
+            position: sticky; top: 0; z-index: 100;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0.7rem 2.5rem;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--color-border);
+        }
+        .navbar-brand {
+            display: flex; align-items: center; gap: 0.6rem;
+            font-size: 1rem; font-weight: 700; color: var(--color-primary);
+        }
+        .navbar-brand svg { width: 26px; height: 26px; }
+        .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+        .nav-links a {
+            font-size: 0.85rem; color: var(--color-text-secondary);
+            font-weight: 500; transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--color-primary); }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem 3rem;
+            background: linear-gradient(160deg, #07c160 0%, #059a4c 60%, #048040 100%);
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .hero-inner { position: relative; max-width: 720px; margin: 0 auto; }
+        .hero h1 {
+            font-size: 2.4rem; font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.8rem;
+            line-height: 1.2;
+        }
+        .hero p { font-size: 1.05rem; opacity: 0.88; max-width: 700px; margin: 0 auto 1.5rem; }
+        .hero-stats {
+            display: flex; justify-content: center; gap: 2.5rem;
+            flex-wrap: wrap;
+        }
+        .hero-stat { text-align: center; min-width: 100px; }
+        .hero-stat-value { font-size: 1.5rem; font-weight: 800; display: block; }
+        .hero-stat-label { font-size: 0.78rem; opacity: 0.75; display: block; margin-top: 0.1rem; }
+
+        /* Container */
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+
+        /* Section */
+        .section { padding: 2.5rem 2rem; }
+        .section-header { text-align: center; margin-bottom: 2rem; }
+        .section-header h2 {
+            font-size: 1.5rem; font-weight: 700; color: var(--color-text);
+            margin-bottom: 0.4rem;
+        }
+        .section-header p { font-size: 0.9rem; color: var(--color-text-secondary); max-width: 720px; margin: 0 auto; }
+
+        /* Module Filter */
+        .module-filter {
+            display: flex; gap: 0.75rem; max-width: 320px; margin: 0 auto 1.25rem;
+        }
+        .module-filter input {
+            flex: 1; padding: 0.55rem 1rem;
+            border: 1px solid var(--color-border); border-radius: 8px;
+            background: var(--color-surface); font-size: 0.82rem;
+            outline: none; transition: border-color 0.2s;
+        }
+        .module-filter input:focus { border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-primary-light); }
+        .module-filter input::placeholder { color: var(--color-text-muted); }
+
+        /* Tabs */
+        .tabs-wrap {
+            position: relative; margin-bottom: 1.5rem;
+        }
+        .tabs-wrap::after {
+            content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 40px;
+            background: linear-gradient(to right, transparent, var(--color-bg));
+            pointer-events: none; z-index: 1;
+        }
+        .tabs {
+            display: flex; gap: 0.35rem; overflow-x: auto;
+            padding-bottom: 4px; scrollbar-width: thin;
+            scrollbar-color: var(--color-border) transparent;
+        }
+        .tabs::-webkit-scrollbar { height: 4px; }
+        .tabs::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 2px; }
+        .tab-btn {
+            flex-shrink: 0; padding: 0.4rem 0.9rem;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            background: var(--color-surface);
+            font-size: 0.78rem; font-weight: 600; cursor: pointer;
+            transition: all 0.2s; color: var(--color-text-secondary);
+            white-space: nowrap;
+        }
+        .tab-btn:hover { border-color: var(--color-primary); color: var(--color-primary); }
+        .tab-btn.active { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
+
+        /* Module Detail Header */
+        .module-detail-header {
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;
+        }
+        .module-detail-desc { font-size: 0.85rem; color: var(--color-text-secondary); }
+        .module-detail-count {
+            font-size: 0.75rem; padding: 0.2rem 0.7rem;
+            background: var(--color-primary-light); color: var(--color-primary);
+            border-radius: 20px; font-weight: 600;
+        }
+
+        /* Endpoint Grid */
+        .endpoint-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 0.6rem;
+        }
+        .endpoint-card {
+            display: flex; align-items: flex-start; gap: 0.65rem;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 0.7rem 0.9rem;
+            transition: box-shadow 0.2s, border-color 0.2s;
+        }
+        .endpoint-card:hover {
+            box-shadow: var(--shadow-sm);
+            border-color: #c0c8d4;
+        }
+        .endpoint-badge {
+            flex-shrink: 0; min-width: 44px; text-align: center;
+            padding: 0.2rem 0;
+            border-radius: 5px;
+            font-size: 0.68rem; font-weight: 700;
+            letter-spacing: 0.5px; line-height: 1.4;
+        }
+        .endpoint-badge.get { background: #e8f0fe; color: #1a73e8; }
+        .endpoint-badge.post { background: #e6f9ee; color: #07c160; }
+        .endpoint-badge.put { background: #fef3e2; color: #e8910c; }
+        .endpoint-badge.delete { background: #fee8e8; color: #dc2626; }
+        .endpoint-badge.multi { background: #f3e5f5; color: #7b1fa2; }
+        .endpoint-body { flex: 1; min-width: 0; }
+        .endpoint-path {
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            font-size: 0.78rem; color: var(--color-text);
+            word-break: break-all; font-weight: 500;
+        }
+        .endpoint-desc {
+            font-size: 0.75rem; color: var(--color-text-muted);
+            margin-top: 0.2rem; line-height: 1.4;
+        }
+        .endpoint-empty {
+            text-align: center; padding: 3rem 1rem;
+            color: var(--color-text-muted); font-size: 0.85rem;
+        }
+
+        /* Feature Cards */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        .feature-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            padding: 1.25rem 1.5rem;
+            transition: box-shadow 0.25s, transform 0.25s;
+            cursor: pointer;
+        }
+        .feature-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+        .feature-icon {
+            width: 36px; height: 36px; border-radius: var(--radius-sm);
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+        .feature-icon.green { background: var(--color-primary-light); color: var(--color-primary); }
+        .feature-icon.blue { background: var(--color-info-bg); color: var(--color-info); }
+        .feature-icon.orange { background: var(--color-warning-bg); color: var(--color-warning); }
+        .feature-icon.red { background: var(--color-danger-bg); color: var(--color-danger); }
+        .feature-card h3 { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.3rem; }
+        .feature-card p { font-size: 0.8rem; color: var(--color-text-secondary); line-height: 1.6; }
+        .feature-count {
+            display: inline-block;
+            font-size: 0.7rem; color: var(--color-text-muted);
+            margin-top: 0.4rem;
+        }
+
+        /* Tech Stack */
+        .tech-section { background: var(--color-surface); border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
+        .tech-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 0.8rem; margin-top: 1.5rem;
+        }
+        @media (max-width: 768px) { .tech-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 480px) { .tech-grid { grid-template-columns: 1fr; } }
+        .tech-item {
+            display: flex; align-items: center; gap: 0.7rem;
+            padding: 0.75rem 0.9rem;
+            background: var(--color-bg);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--color-border);
+        }
+        .tech-logo {
+            width: 34px; height: 34px; border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 0.65rem; flex-shrink: 0;
+        }
+        .tech-logo.go { background: #e8f5e9; color: #00acd7; }
+        .tech-logo.beego { background: #fff3e0; color: #ff6d00; }
+        .tech-logo.postgres { background: #e3f2fd; color: #336791; }
+        .tech-logo.redis { background: #fce4ec; color: #c62828; }
+        .tech-logo.minio { background: #e0f7fa; color: #00838f; }
+        .tech-logo.jwt { background: #f3e5f5; color: #7b1fa2; }
+        .tech-logo.ws { background: #e0f7fa; color: #006064; }
+        .tech-logo.cron { background: #fff8e1; color: #ff8f00; }
+        .tech-logo.rabbitmq { background: #fce4ec; color: #ff6600; }
+        .tech-item strong { display: block; font-size: 0.8rem; }
+        .tech-item span { font-size: 0.7rem; color: var(--color-text-muted); }
+
+        /* Footer */
+        .footer {
+            text-align: center; padding: 2rem 2rem;
+            color: var(--color-text-muted); font-size: 0.8rem;
+            border-top: 1px solid var(--color-border); background: var(--color-surface);
+        }
+        .footer a { color: var(--color-primary); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar { padding: 0.7rem 1.25rem; flex-wrap: wrap; gap: 0.5rem; }
+            .hero { padding: 3rem 1.25rem 2.5rem; }
+            .hero h1 { font-size: 1.6rem; }
+            .hero-stats { gap: 1.5rem; }
+            .container { padding: 0 1rem; }
+            .section { padding: 2rem 1rem; }
+            .endpoint-grid { grid-template-columns: 1fr; }
+            .features-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <a href="/" class="navbar-brand">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.622 1.703-1.584 3.882-2.242 5.858-2.242 1.618 0 3.076.434 4.154 1.141C19.514 4.756 15.452 2.188 8.691 2.188z"/><path d="M23.504 14.395c0-3.317-3.291-6.01-7.349-6.01s-7.35 2.693-7.35 6.01 3.292 6.01 7.35 6.01c.863 0 1.692-.126 2.464-.351a.698.698 0 0 1 .58.083l1.537.904a.266.266 0 0 0 .136.043c.13 0 .235-.107.235-.238 0-.058-.023-.115-.039-.172l-.316-1.2a.474.474 0 0 1 .174-.542c1.503-1.104 2.578-2.737 2.578-4.537z"/></svg>
+        WeChat MP Framework
+    </a>
+    <div class="nav-links">
+        <a href="#overview">概览</a>
+        <a href="#modules">API 模块</a>
+        <a href="#features">特性</a>
+        <a href="#tech">技术栈</a>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="overview">
+    <div class="hero-inner">
+        <h1>微信公众号解决方案专家</h1>
+        <p>基于 Go + Beego 的微信公众号后端框架，200+ API 接口覆盖微信生态全能力</p>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <span class="hero-stat-value" id="stat-modules">34</span>
+                <span class="hero-stat-label">业务模块</span>
+            </div>
+            <div class="hero-stat">
+                <span class="hero-stat-value" id="stat-endpoints">210+</span>
+                <span class="hero-stat-label">API 端点</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+
+    <!-- API Modules -->
+    <section class="section" id="modules">
+        <div class="section-header">
+            <h2>API 模块</h2>
+            <p>34 个业务模块 · 200+ API 端点 · 覆盖微信开放平台全能力</p>
+        </div>
+
+        <!-- Module search -->
+        <div class="module-filter">
+            <input type="text" id="module-search" placeholder="搜索模块..." oninput="filterModules(this.value)">
+        </div>
+
+        <!-- Tab navigation -->
+        <div class="tabs-wrap">
+            <div class="tabs" id="module-tabs"></div>
+        </div>
+
+        <!-- Tab content -->
+        <div id="module-content"></div>
+    </section>
+
+    <!-- Core Features -->
+    <section class="section" id="features">
+        <div class="section-header">
+            <h2>核心特性</h2>
+            <p>覆盖微信公众号全能力，开箱即用</p>
+        </div>
+        <div class="features-grid" id="features-grid"></div>
+    </section>
+
+    <!-- Tech Stack -->
+    <section class="section tech-section" id="tech">
+        <div class="section-header" style="padding-top:2rem;">
+            <h2>技术栈</h2>
+            <p>精选成熟开源组件构建，确保高性能、高可用与可维护性</p>
+        </div>
+        <div class="tech-grid">
+            <div class="tech-item">
+                <div class="tech-logo go">Go</div>
+                <div><strong>Go 1.21+</strong><span>高性能并发语言</span></div>
+            </div>
+            <div class="tech-item">
+                <div class="tech-logo beego">Beego</div>
+                <div><strong>Beego v2.3</strong><span>MVC Web 框架</span></div>
+            </div>
+            <div class="tech-item">
+                <div class="tech-logo postgres">PG</div>
+                <div><strong>PostgreSQL</strong><span>关系型数据库</span></div>
+            </div>
+            <div class="tech-item">
+                <div class="tech-logo redis">Redis</div>
+                <div><strong>Redis</strong><span>缓存 &amp; Session 存储</span></div>
+            </div>
+            <div class="tech-item">
+                <div class="tech-logo rabbitmq">MQ</div>
+                <div><strong>RabbitMQ</strong><span>消息队列 (Topic)</span></div>
+            </div>
+            <div class="tech-item">
+                <div class="tech-logo minio">MinIO</div>
+                <div><strong>MinIO</strong><span>对象存储 (S3)</span></div>
+            </div>
+            <div class="tech-item">
+                <div class="tech-logo jwt">JWT</div>
+                <div><strong>golang-jwt v5</strong><span>身份认证 (SSO)</span></div>
+            </div>
+            <div class="tech-item">
+                <div class="tech-logo ws">WS</div>
+                <div><strong>gorilla/websocket</strong><span>实时通信</span></div>
+            </div>
+            <div class="tech-item">
+                <div class="tech-logo cron">Cron</div>
+                <div><strong>robfig/cron v3</strong><span>定时任务</span></div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    <p>WeChat MP Framework &mdash; Built with Go &bull; Powered by <a href="https://github.com/beego/beego" target="_blank">Beego</a> &bull; 34 个业务模块 · 200+ API 端点</p>
+</footer>
+
+<script>
+// ============================================================
+// Module & Endpoint Data
+// ============================================================
+const modules = [
+    {
+        id: 'settings', name: '基础接口', icon: 'blue', count: 10,
+        desc: 'AccessToken、回调IP、API调用额度管理',
+        endpoints: [
+            { method: 'GET', path: '/wechat/settings/token', desc: '获取接口调用凭据' },
+            { method: 'GET', path: '/wechat/settings/token/stable', desc: '获取稳定版接口凭据' },
+            { method: 'POST', path: '/wechat/settings/callback/check', desc: '网络通信检测' },
+            { method: 'GET', path: '/wechat/settings/api/ip', desc: '获取微信API服务器IP' },
+            { method: 'GET', path: '/wechat/settings/callback/ip', desc: '获取微信推送服务器IP' },
+            { method: 'POST', path: '/wechat/settings/quota/clear', desc: '重置API调用次数' },
+            { method: 'POST', path: '/wechat/settings/quota/get', desc: '查询API调用额度' },
+            { method: 'POST', path: '/wechat/settings/rid', desc: '查询rid信息' },
+            { method: 'POST', path: '/wechat/settings/quota/clear/v2', desc: '使用AppSecret重置调用次数' },
+            { method: 'POST', path: '/wechat/settings/quota/clear/api', desc: '重置指定API调用次数' },
+        ]
+    },
+    {
+        id: 'menu', name: '菜单管理', icon: 'orange', count: 13,
+        desc: '创建/发布/个性化菜单',
+        endpoints: [
+            { method: 'GET', path: '/wechat/menu/tree', desc: '获取菜单树' },
+            { method: 'GET', path: '/wechat/menu', desc: '获取菜单列表' },
+            { method: 'POST', path: '/wechat/menu', desc: '创建菜单' },
+            { method: 'POST', path: '/wechat/menu/publish', desc: '发布菜单到微信' },
+            { method: 'POST', path: '/wechat/menu/batch', desc: '批量创建菜单' },
+            { method: 'GET', path: '/wechat/menu/wechat', desc: '从微信拉取菜单' },
+            { method: 'DELETE', path: '/wechat/menu/all', desc: '删除所有菜单' },
+            { method: 'POST', path: '/wechat/menu/personalized', desc: '创建个性化菜单' },
+            { method: 'POST', path: '/wechat/menu/personalized/match', desc: '测试个性化菜单匹配' },
+        ]
+    },
+    {
+        id: 'mass', name: '群发消息', icon: 'red', count: 8,
+        desc: '群发创建/预览/速度控制/统计',
+        endpoints: [
+            { method: 'GET', path: '/wechat/mass', desc: '获取群发列表' },
+            { method: 'POST', path: '/wechat/mass', desc: '创建群发任务' },
+            { method: 'POST', path: '/wechat/mass/preview', desc: '预览群发消息' },
+            { method: 'GET', path: '/wechat/mass/speed', desc: '获取群发速度' },
+            { method: 'POST', path: '/wechat/mass/speed', desc: '设置群发速度' },
+            { method: 'GET', path: '/wechat/mass/statistics', desc: '获取群发统计' },
+        ]
+    },
+    {
+        id: 'template', name: '模板消息', icon: 'green', count: 17,
+        desc: '模板管理、消息发送、行业设置',
+        endpoints: [
+            { method: 'GET', path: '/wechat/templates', desc: '获取模板列表' },
+            { method: 'POST', path: '/wechat/templates', desc: '添加模板' },
+            { method: 'POST', path: '/wechat/template/send', desc: '发送模板消息' },
+            { method: 'POST', path: '/wechat/template/send/notice', desc: '发送通知模板' },
+            { method: 'POST', path: '/wechat/template/send/order', desc: '发送订单模板' },
+            { method: 'POST', path: '/wechat/template/send/batch', desc: '批量发送模板消息' },
+            { method: 'GET', path: '/wechat/template/industry', desc: '获取行业信息' },
+            { method: 'POST', path: '/wechat/template/industry', desc: '设置行业信息' },
+        ]
+    },
+    {
+        id: 'subscribe', name: '订阅通知', icon: 'blue', count: 8,
+        desc: '订阅模板管理、消息发送',
+        endpoints: [
+            { method: 'GET', path: '/wechat/subscribe/category', desc: '获取订阅分类' },
+            { method: 'POST', path: '/wechat/subscribe/template/keywords', desc: '获取模板关键词' },
+            { method: 'POST', path: '/wechat/subscribe/template/titles', desc: '获取模板标题' },
+            { method: 'GET', path: '/wechat/subscribe/template/list', desc: '获取订阅模板列表' },
+            { method: 'POST', path: '/wechat/subscribe/bizsend', desc: '发送订阅消息' },
+        ]
+    },
+    {
+        id: 'user', name: '用户管理', icon: 'orange', count: 22,
+        desc: '用户信息/标签/黑名单管理',
+        endpoints: [
+            { method: 'GET', path: '/wechat/users', desc: '获取用户列表' },
+            { method: 'GET', path: '/wechat/users/:openid', desc: '获取用户信息' },
+            { method: 'PUT', path: '/wechat/users/:openid/remark', desc: '修改用户备注' },
+            { method: 'POST', path: '/wechat/users/batch', desc: '批量获取用户信息' },
+            { method: 'POST', path: '/wechat/users/sync', desc: '同步全部用户' },
+            { method: 'GET', path: '/wechat/users/blacklist', desc: '获取黑名单列表' },
+            { method: 'GET', path: '/wechat/tags', desc: '获取标签列表' },
+            { method: 'POST', path: '/wechat/tags', desc: '创建标签' },
+            { method: 'POST', path: '/wechat/tags/batch', desc: '批量打标签/取消标签' },
+        ]
+    },
+    {
+        id: 'media', name: '素材管理', icon: 'green', count: 15,
+        desc: '永久/临时素材上传下载管理',
+        endpoints: [
+            { method: 'GET', path: '/wechat/media', desc: '获取素材列表' },
+            { method: 'POST', path: '/wechat/media/upload', desc: '上传素材' },
+            { method: 'POST', path: '/wechat/media/news', desc: '上传图文素材' },
+            { method: 'GET', path: '/wechat/media/download/:mediaId', desc: '下载素材' },
+            { method: 'GET', path: '/wechat/media/count', desc: '获取素材数量' },
+            { method: 'POST', path: '/wechat/media/sync', desc: '同步素材' },
+        ]
+    },
+    {
+        id: 'customservice', name: '客服管理', icon: 'red', count: 15,
+        desc: '客服账号/会话/消息管理',
+        endpoints: [
+            { method: 'POST', path: '/wechat/customservice/kfaccount/add', desc: '添加客服账号' },
+            { method: 'GET', path: '/wechat/customservice/kfaccount/list', desc: '获取客服列表' },
+            { method: 'POST', path: '/wechat/customservice/kfsession/create', desc: '创建客服会话' },
+            { method: 'POST', path: '/wechat/customservice/message/send', desc: '发送客服消息' },
+            { method: 'POST', path: '/wechat/customservice/msgrecord/list', desc: '获取聊天记录' },
+        ]
+    },
+    {
+        id: 'qrcode', name: '二维码', icon: 'blue', count: 10,
+        desc: '临时/永久二维码生成与管理',
+        endpoints: [
+            { method: 'POST', path: '/wechat/qrcode/temp', desc: '创建临时二维码' },
+            { method: 'POST', path: '/wechat/qrcode/perm', desc: '创建永久二维码(数字)' },
+            { method: 'POST', path: '/wechat/qrcode/perm/str', desc: '创建永久二维码(字符串)' },
+            { method: 'GET', path: '/wechat/qrcode', desc: '获取二维码列表' },
+            { method: 'GET', path: '/wechat/qrcode/stats', desc: '获取扫码统计' },
+        ]
+    },
+    {
+        id: 'oauth', name: '网页授权', icon: 'orange', count: 10,
+        desc: 'OAuth 2.0 授权登录流程',
+        endpoints: [
+            { method: 'GET', path: '/wechat/oauth/url', desc: '生成授权URL' },
+            { method: 'GET', path: '/wechat/oauth/token', desc: '获取AccessToken' },
+            { method: 'GET', path: '/wechat/oauth/refresh', desc: '刷新Token' },
+            { method: 'GET', path: '/wechat/oauth/userinfo', desc: '获取用户信息' },
+            { method: 'GET', path: '/wechat/oauth/flow', desc: '完整授权流程' },
+        ]
+    },
+    {
+        id: 'statistics', name: '数据统计', icon: 'red', count: 21,
+        desc: '用户/图文/消息/接口数据统计',
+        endpoints: [
+            { method: 'POST', path: '/wechat/statistics/users/summary', desc: '获取用户增减数据' },
+            { method: 'POST', path: '/wechat/statistics/articles/summary', desc: '获取图文群发统计' },
+            { method: 'POST', path: '/wechat/statistics/messages/upstream', desc: '获取消息发送概况' },
+            { method: 'POST', path: '/wechat/statistics/interfaces/summary', desc: '获取接口分析数据' },
+            { method: 'GET', path: '/wechat/statistics/overview', desc: '获取统计概览' },
+        ]
+    },
+    {
+        id: 'pay', name: '微信支付', icon: 'green', count: 13,
+        desc: '统一下单/退款/转账/分账',
+        endpoints: [
+            { method: 'POST', path: '/wechat/pay/unifiedorder', desc: '统一下单' },
+            { method: 'GET', path: '/wechat/pay/order/:out_trade_no', desc: '查询订单' },
+            { method: 'POST', path: '/wechat/pay/refund', desc: '退款' },
+            { method: 'POST', path: '/wechat/pay/transfer', desc: '企业付款' },
+            { method: 'POST', path: '/wechat/pay/profitsharing', desc: '请求分账' },
+        ]
+    },
+    {
+        id: 'draft', name: '草稿管理', icon: 'blue', count: 4,
+        desc: '草稿箱 CRUD 与发布开关',
+        endpoints: [
+            { method: 'POST', path: '/wechat/draft', desc: '创建草稿' },
+            { method: 'GET', path: '/wechat/draft', desc: '批量获取草稿' },
+            { method: 'GET', path: '/wechat/draft/:id', desc: '获取草稿详情' },
+            { method: 'PUT', path: '/wechat/draft/:id', desc: '更新草稿' },
+        ]
+    },
+    {
+        id: 'publish', name: '发布能力', icon: 'green', count: 4,
+        desc: '素材提交发布/管理',
+        endpoints: [
+            { method: 'POST', path: '/wechat/publish/submit', desc: '提交发布' },
+            { method: 'POST', path: '/wechat/publish/batchget', desc: '批量获取发布状态' },
+        ]
+    },
+    {
+        id: 'comment', name: '留言管理', icon: 'orange', count: 8,
+        desc: '文章留言开关/精选/回复',
+        endpoints: [
+            { method: 'POST', path: '/wechat/comment/open', desc: '打开留言' },
+            { method: 'POST', path: '/wechat/comment/markelect', desc: '精选留言' },
+            { method: 'POST', path: '/wechat/comment/reply/add', desc: '回复留言' },
+        ]
+    },
+    {
+        id: 'jssdk', name: 'JS-SDK', icon: 'blue', count: 1,
+        desc: '获取 JS-SDK 配置签名',
+        endpoints: [
+            { method: 'POST', path: '/wechat/jssdk/config', desc: '获取JS-SDK配置' },
+        ]
+    },
+    {
+        id: 'ai', name: 'AI 接口', icon: 'green', count: 3,
+        desc: 'AI翻译、语音识别',
+        endpoints: [
+            { method: 'POST', path: '/wechat/ai/translate', desc: 'AI翻译' },
+            { method: 'POST', path: '/wechat/ai/voice/reco', desc: '语音识别提交' },
+        ]
+    },
+    {
+        id: 'ocr', name: 'OCR 识别', icon: 'orange', count: 7,
+        desc: '菜单/名片/身份证/银行卡等识别',
+        endpoints: [
+            { method: 'POST', path: '/wechat/ocr/common', desc: '通用OCR识别' },
+            { method: 'POST', path: '/wechat/ocr/idcard', desc: '身份证识别' },
+            { method: 'POST', path: '/wechat/ocr/bankcard', desc: '银行卡识别' },
+            { method: 'POST', path: '/wechat/ocr/driving', desc: '驾驶证识别' },
+        ]
+    },
+    {
+        id: 'card', name: '卡券管理', icon: 'red', count: 4,
+        desc: '卡券创建/核销/查询',
+        endpoints: [
+            { method: 'POST', path: '/wechat/card/create', desc: '创建卡券' },
+            { method: 'POST', path: '/wechat/card/consume', desc: '核销卡券' },
+        ]
+    },
+    {
+        id: 'store', name: '门店管理', icon: 'green', count: 9,
+        desc: '门店/商户/POS管理',
+        endpoints: [
+            { method: 'POST', path: '/wechat/store', desc: '添加门店' },
+            { method: 'GET', path: '/wechat/store', desc: '获取门店列表' },
+            { method: 'POST', path: '/wechat/store/merchant/apply', desc: '申请商户' },
+        ]
+    },
+    {
+        id: 'invoice', name: '发票管理', icon: 'blue', count: 17,
+        desc: '商户开票/开票平台/发票报销/极速开票',
+        endpoints: [
+            { method: 'POST', path: '/wechat/invoice/authdata', desc: '获取授权数据' },
+            { method: 'POST', path: '/wechat/invoice/insert', desc: '插入发票卡券' },
+            { method: 'POST', path: '/wechat/invoice/reimburse/info', desc: '获取报销发票信息' },
+        ]
+    },
+    {
+        id: 'nontax', name: '非税票据', icon: 'orange', count: 18,
+        desc: '非税票据/缴费/退款',
+        endpoints: [
+            { method: 'POST', path: '/wechat/nontax/unifiedorder', desc: '非税统一下单' },
+            { method: 'POST', path: '/wechat/nontax/refund', desc: '非税退款' },
+            { method: 'POST', path: '/wechat/nontax/bill/authurl', desc: '获取票据授权URL' },
+        ]
+    },
+    {
+        id: 'keyword', name: '关键词回复', icon: 'red', count: 8,
+        desc: '关键词 CRUD/匹配测试/初始化',
+        endpoints: [
+            { method: 'GET', path: '/wechat/keywords', desc: '获取关键词列表' },
+            { method: 'POST', path: '/wechat/keywords', desc: '创建关键词' },
+            { method: 'GET', path: '/wechat/keywords/search', desc: '搜索关键词' },
+            { method: 'GET', path: '/wechat/keywords/types', desc: '获取关键词类型' },
+            { method: 'POST', path: '/wechat/keywords/test', desc: '测试关键词匹配' },
+        ]
+    },
+    {
+        id: 'location', name: '地理位置', icon: 'blue', count: 5,
+        desc: '位置上报/附近搜索/轨迹统计',
+        endpoints: [
+            { method: 'GET', path: '/wechat/location/history', desc: '获取位置历史' },
+            { method: 'GET', path: '/wechat/location/nearby', desc: '附近用户搜索' },
+            { method: 'GET', path: '/wechat/location/stats', desc: '获取位置统计' },
+        ]
+    },
+    {
+        id: 'conversation', name: '对话管理', icon: 'green', count: 23,
+        desc: '会话/消息/异常管理',
+        endpoints: [
+            { method: 'POST', path: '/wechat/conversation/sessions', desc: '创建会话' },
+            { method: 'GET', path: '/wechat/conversation/sessions/active', desc: '获取活跃会话' },
+            { method: 'POST', path: '/wechat/conversation/message', desc: '发送消息' },
+            { method: 'GET', path: '/wechat/conversation/exceptions', desc: '获取异常列表' },
+        ]
+    },
+    {
+        id: 'qrcodejump', name: '二维码跳转', icon: 'orange', count: 2,
+        desc: '扫二维码打开小程序配置',
+        endpoints: [
+            { method: 'GET/POST/DELETE', path: '/wechat/qrcodejump', desc: '二维码跳转配置管理' },
+            { method: 'POST', path: '/wechat/qrcodejump/publish', desc: '发布二维码跳转规则' },
+        ]
+    },
+    {
+        id: 'shortlink', name: '短链管理', icon: 'red', count: 2,
+        desc: '长链接转短链接',
+        endpoints: [
+            { method: 'POST', path: '/wechat/shortlink/shorten', desc: '生成短链' },
+            { method: 'POST', path: '/wechat/shortlink/fetch', desc: '获取短链信息' },
+        ]
+    },
+    {
+        id: 'image', name: '图像处理', icon: 'blue', count: 2,
+        desc: 'AI裁剪/二维码识别',
+        endpoints: [
+            { method: 'POST', path: '/wechat/image/aicrop', desc: 'AI智能裁剪' },
+            { method: 'POST', path: '/wechat/image/qrcode', desc: '图片二维码识别' },
+        ]
+    },
+    {
+        id: 'marketcode', name: '一物一码', icon: 'green', count: 6,
+        desc: '商品码申请/激活/查询',
+        endpoints: [
+            { method: 'POST', path: '/wechat/marketcode/apply', desc: '申请码' },
+            { method: 'POST', path: '/wechat/marketcode/active', desc: '激活码' },
+            { method: 'POST', path: '/wechat/marketcode/tickettocode', desc: 'Ticket转码' },
+        ]
+    },
+    {
+        id: 'medical', name: '就医助手', icon: 'orange', count: 1,
+        desc: '就医消息推送',
+        endpoints: [
+            { method: 'POST', path: '/wechat/medical/send', desc: '发送就医消息' },
+        ]
+    },
+    {
+        id: 'autoreply', name: '自动回复', icon: 'red', count: 1,
+        desc: '获取自动回复规则',
+        endpoints: [
+            { method: 'GET', path: '/wechat/autoreply', desc: '获取自动回复配置' },
+        ]
+    },
+    {
+        id: 'productcard', name: '商品卡片', icon: 'green', count: 1,
+        desc: '获取商品卡片信息',
+        endpoints: [
+            { method: 'POST', path: '/wechat/productcard', desc: '获取商品卡片信息' },
+        ]
+    },
+    // --- System Modules ---
+    {
+        id: 'auth', name: '系统认证', icon: 'blue', count: 7,
+        desc: '注册/登录/登出/个人管理',
+        endpoints: [
+            { method: 'POST', path: '/auth/register', desc: '用户注册' },
+            { method: 'POST', path: '/auth/login', desc: '用户登录' },
+            { method: 'POST', path: '/auth/logout', desc: '用户登出' },
+            { method: 'GET', path: '/auth/profile', desc: '获取个人信息' },
+            { method: 'PUT', path: '/auth/profile', desc: '更新个人信息' },
+            { method: 'PUT', path: '/auth/password', desc: '修改密码' },
+            { method: 'GET', path: '/auth/sessions', desc: '获取会话列表' },
+        ]
+    },
+    {
+        id: 'admin', name: '管理员后台', icon: 'red', count: 16,
+        desc: '管理员用户/角色/权限管理',
+        endpoints: [
+            { method: 'GET', path: '/admin/users', desc: '用户列表' },
+            { method: 'POST', path: '/admin/users', desc: '创建用户' },
+            { method: 'GET', path: '/admin/roles', desc: '角色列表' },
+            { method: 'POST', path: '/admin/roles', desc: '创建角色' },
+            { method: 'GET', path: '/admin/permissions', desc: '权限列表' },
+            { method: 'PUT', path: '/admin/roles/:id/permissions', desc: '分配权限' },
+            { method: 'POST', path: '/admin/users/check-permission', desc: '检查权限' },
+        ]
+    },
+    {
+        id: 'storage', name: '存储管理', icon: 'green', count: 7,
+        desc: 'MinIO 文件上传/下载/管理',
+        endpoints: [
+            { method: 'POST', path: '/storage/media', desc: '上传媒体文件' },
+            { method: 'GET', path: '/storage/media/:bucket/:path', desc: '获取媒体文件' },
+            { method: 'DELETE', path: '/storage/media/:bucket/:path', desc: '删除媒体文件' },
+            { method: 'GET', path: '/storage/presigned/:bucket/:path', desc: '获取预签名URL' },
+            { method: 'GET', path: '/storage/list/:bucket', desc: '列出存储文件' },
+            { method: 'GET', path: '/storage/stats', desc: '存储统计' },
+            { method: 'GET', path: '/storage/health', desc: '存储健康检查' },
+        ]
+    },
+    {
+        id: 'system', name: '系统监控', icon: 'orange', count: 11,
+        desc: '系统信息/服务状态/定时任务/指标',
+        endpoints: [
+            { method: 'GET', path: '/system/info', desc: '获取系统信息' },
+            { method: 'GET', path: '/system/status', desc: '获取服务状态' },
+            { method: 'GET', path: '/system/cron', desc: '获取定时任务列表' },
+            { method: 'POST', path: '/system/cron/:name', desc: '触发定时任务' },
+            { method: 'GET', path: '/system/metrics', desc: '获取系统指标' },
+            { method: 'GET', path: '/system/uptime', desc: '获取系统运行时间' },
+            { method: 'GET', path: '/system/health/alerts', desc: '获取健康告警' },
+        ]
+    },
+    {
+        id: 'server', name: '服务器管理', icon: 'blue', count: 6,
+        desc: '微信服务器IP管理/刷新',
+        endpoints: [
+            { method: 'GET', path: '/wechat/server/ip', desc: '获取微信服务器IP' },
+            { method: 'POST', path: '/wechat/server/ip/refresh', desc: '刷新服务器IP缓存' },
+            { method: 'DELETE', path: '/wechat/server/ip/cleanup', desc: '清理过期IP' },
+        ]
+    },
+];
+
+// ============================================================
+// Core Features Data
+// ============================================================
+const features = [
+    { icon: 'green', emoji: '&#9733;', title: '消息收发处理', desc: '支持文本、图片、语音、视频、地理位置、链接及事件消息（关注/取消关注/菜单点击）的解析与回复，构建器自动生成符合微信规范的 XML 响应。' },
+    { icon: 'blue', emoji: '&#9881;', title: 'AES 安全通信', desc: '兼容微信安全模式（AES-256-CBC 加密），实现消息加解密与签名验证，防止中间人攻击与请求伪造。' },
+    { icon: 'orange', emoji: '&#9880;', title: 'JWT 用户认证', desc: '完整用户认证流程，Token 基于 Redis 集中管理，支持自动过期、主动撤销与 SSO 互踢模式。' },
+    { icon: 'green', emoji: '&#9889;', title: 'Redis 缓存策略', desc: 'Cache-Through 读写模式，热点数据缓存至 Redis（SETEX 原子操作），显著降低数据库压力。' },
+    { icon: 'blue', emoji: '&#128260;', title: '消息队列 (RabbitMQ)', desc: '基于 RabbitMQ Topic Exchange 实现异步消息通知，支持 Publisher Confirms、持久化消息与自动重连。' },
+    { icon: 'orange', emoji: '&#128193;', title: '对象存储 (MinIO)', desc: '集成 MinIO S3 兼容对象存储，支持文件上传、下载、预签名 URL 和存储监控。' },
+    { icon: 'red', emoji: '&#128340;', title: '定时任务调度', desc: 'robfig/cron 秒级精度调度器，支持分布式锁、动态暂停/恢复、运行时调度更新。' },
+    { icon: 'green', emoji: '&#128168;', title: 'WebSocket 实时通信', desc: '基于 gorilla/websocket 实时推送消息与事件，支持控制台实时监控与模板消息推送状态通知。' },
+    { icon: 'blue', emoji: '&#128188;', title: '多客服/对话管理', desc: '完整的客服会话生命周期管理，支持创建/关闭分配会话、消息收发、异常处理与投诉记录。' },
+    { icon: 'orange', emoji: '&#10067;', title: '关键词自动回复', desc: '支持关键词 CRUD、精确/模糊匹配策略，可配置文本/图片/语音/视频/图文等多种回复类型。' },
+    { icon: 'red', emoji: '&#9728;', title: '带参数二维码', desc: '支持临时/永久二维码（数字/字符串场景），自动统计扫码次数并清理过期二维码。' },
+    { icon: 'green', emoji: '&#127758;', title: '地理位置服务', desc: '接收用户上报位置并持久化，支持附近用户搜索、区域分布统计和历史轨迹查询。' },
+];
+
+// ============================================================
+// Render Modules
+// ============================================================
+function renderModules() {
+    // Tabs
+    const tabsEl = document.getElementById('module-tabs');
+    let tabsHtml = '';
+    modules.forEach((m, i) => {
+        tabsHtml += `<button class="tab-btn ${i === 0 ? 'active' : ''}" onclick="switchTab(${i})">${m.name}</button>`;
+    });
+    tabsEl.innerHTML = tabsHtml;
+
+    // Content
+    renderTab(0);
+}
+
+function renderTab(index) {
+    const m = modules[index];
+    const contentEl = document.getElementById('module-content');
+    let endpointsHtml = '';
+    if (m.endpoints.length === 0) {
+        endpointsHtml = '<div class="endpoint-empty">暂无 API 端点信息</div>';
+    } else {
+        endpointsHtml = m.endpoints.map(e => {
+            const method = e.method.split('/')[0].toLowerCase();
+            const badgeClass = e.method.includes('/') ? 'multi' : method;
+            return `<div class="endpoint-card">
+                <div class="endpoint-badge ${badgeClass}">${e.method.split('/')[0]}</div>
+                <div class="endpoint-body">
+                    <div class="endpoint-path">${e.path}</div>
+                    <div class="endpoint-desc">${e.desc}</div>
+                </div>
+            </div>`;
+        }).join('');
+
+        if (m.endpoints.length < m.count) {
+            endpointsHtml += `<div class="endpoint" style="opacity:0.6;font-size:0.75rem;color:var(--color-text-muted);text-align:center;padding:0.5rem;">... 还有 ${m.count - m.endpoints.length} 个端点</div>`;
+        }
+    }
+
+    contentEl.innerHTML = `
+        <div class="module-detail-header">
+            <span class="module-detail-desc">${m.desc}</span>
+            <span class="module-detail-count">${m.count} 个端点</span>
+        </div>
+        <div class="endpoint-grid">${endpointsHtml}</div>
+    `;
+}
+
+function switchTab(index) {
+    document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', i === index);
+    });
+    renderTab(index);
+}
+
+function filterModules(query) {
+    const tabs = document.querySelectorAll('.tab-btn');
+    const q = query.trim().toLowerCase();
+    let firstVisible = -1;
+    tabs.forEach((btn, i) => {
+        const match = !q || modules[i].name.toLowerCase().includes(q) || modules[i].desc.toLowerCase().includes(q);
+        btn.style.display = match ? '' : 'none';
+        if (match && firstVisible === -1) firstVisible = i;
+    });
+    if (firstVisible >= 0) {
+        const current = document.querySelector('.tab-btn.active');
+        if (!current || current.style.display === 'none') {
+            switchTab(firstVisible);
+        }
+    }
+}
+
+// ============================================================
+// Render Features
+// ============================================================
+function renderFeatures() {
+    const grid = document.getElementById('features-grid');
+    grid.innerHTML = features.map(f =>
+        `<div class="feature-card">
+            <div class="feature-icon ${f.icon}">${f.emoji}</div>
+            <h3>${f.title}</h3>
+            <p>${f.desc}</p>
+        </div>`
+    ).join('');
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    renderModules();
+    renderFeatures();
+});
+</script>
+
+</body>
+</html>

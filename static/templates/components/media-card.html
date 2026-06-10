@@ -1,0 +1,17 @@
+<div class="media-card" data-id="{{id}}">
+  <div class="media-actions">
+    <button class="btn btn-text btn-sm" onclick="AdminModule._deleteMedia('{{id}}')" title="删除">🗑️</button>
+  </div>
+  <div class="media-preview">
+    {{#isImage}}
+    <img src="{{url}}" alt="{{name}}" loading="lazy">
+    {{/isImage}}
+    {{^isImage}}
+    <div class="media-icon">{{icon}}</div>
+    {{/isImage}}
+  </div>
+  <div class="media-info">
+    <div class="media-name" title="{{name}}">{{name}}</div>
+    <div class="media-meta"><span>{{typeLabel}}</span><span>{{sizeStr}}</span></div>
+  </div>
+</div>

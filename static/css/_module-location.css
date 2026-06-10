@@ -1,0 +1,500 @@
+/* ============================================================
+   Module: Location — 地理位置管理
+   ============================================================ */
+
+/* -----------------------------------------------
+   Location Search Bar
+   ----------------------------------------------- */
+.loc-search-bar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.loc-search-input {
+  flex: 1;
+  max-width: 340px;
+  min-width: 200px;
+  height: 38px;
+  padding: 8px 14px;
+  font-size: 14px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color var(--transition-fast);
+  font-family: var(--font-mono);
+}
+
+.loc-search-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+.loc-search-input::placeholder {
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+/* -----------------------------------------------
+   Location Loading State
+   ----------------------------------------------- */
+.loc-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+  gap: 12px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.loc-loading-overlay {
+  text-align: center;
+  padding: 24px;
+  background: var(--bg-muted);
+  border-radius: var(--radius-md);
+}
+
+/* -----------------------------------------------
+   Location Empty / Error Result
+   ----------------------------------------------- */
+.loc-empty-result {
+  padding: 24px 16px;
+  text-align: center;
+  color: var(--text-tertiary);
+  background: var(--bg-muted);
+  border-radius: var(--radius-md);
+}
+
+.loc-empty-result .empty-hint {
+  font-size: 12px;
+  margin-top: 6px;
+  color: var(--text-tertiary);
+}
+
+.loc-error-result {
+  padding: 16px;
+  text-align: center;
+  color: var(--color-danger);
+  background: var(--color-danger-light);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+}
+
+/* -----------------------------------------------
+   Location User Card — Result Display
+   (Styles enhanced from _module-conversation.css base)
+   ----------------------------------------------- */
+.loc-user-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--elevation-1);
+  transition: box-shadow var(--transition-base);
+  max-width: 560px;
+  padding: 0;
+}
+
+.loc-user-card:hover {
+  box-shadow: var(--elevation-2);
+}
+
+.loc-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  font-size: 13px;
+  background: var(--bg-muted);
+  border-bottom: 1px solid var(--border-light);
+  flex-wrap: wrap;
+}
+
+.loc-card-header code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-secondary);
+  background: var(--bg-card);
+  padding: 3px 8px;
+  border-radius: 3px;
+}
+
+.loc-card-header .badge {
+  margin-left: auto;
+}
+
+.loc-card-header .header-icon {
+  font-size: 18px;
+}
+
+/* Detail rows (inside loc-user-card, matches JS-generated HTML) */
+.loc-user-card .detail-row {
+  display: flex;
+  align-items: baseline;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 13px;
+  transition: background var(--transition-fast);
+}
+
+.loc-user-card .detail-row:last-child {
+  border-bottom: none;
+}
+
+.loc-user-card .detail-row:hover {
+  background: var(--bg-hover);
+}
+
+.loc-user-card .detail-label {
+  width: 72px;
+  flex-shrink: 0;
+  color: var(--text-tertiary);
+  font-weight: 500;
+  font-size: 12px;
+}
+
+.loc-user-card .detail-value {
+  flex: 1;
+  color: var(--text-primary);
+  word-break: break-all;
+  font-weight: 500;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+/* -----------------------------------------------
+   Location Coordinates Display
+   ----------------------------------------------- */
+.loc-coordinates {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.loc-coordinate-box {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 16px;
+  background: var(--bg-muted);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  min-width: 120px;
+}
+
+.loc-coordinate-box .coord-label {
+  font-size: 10px;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.loc-coordinate-box .coord-value {
+  font-size: 16px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* -----------------------------------------------
+   Location Map Placeholder
+   ----------------------------------------------- */
+.loc-map-placeholder {
+  width: 100%;
+  height: 200px;
+  background: var(--bg-muted);
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border-default);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--text-tertiary);
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.loc-map-placeholder .map-icon {
+  font-size: 36px;
+  opacity: 0.5;
+}
+
+.loc-map-placeholder .map-hint {
+  font-size: 12px;
+}
+
+/* -----------------------------------------------
+   Location Precision Badge
+   ----------------------------------------------- */
+.loc-precision-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.loc-precision-badge.high {
+  background: var(--color-success-light);
+  color: var(--color-success);
+}
+
+.loc-precision-badge.medium {
+  background: var(--color-warning-light);
+  color: var(--color-warning);
+}
+
+.loc-precision-badge.low {
+  background: var(--color-danger-light);
+  color: var(--color-danger);
+}
+
+/* -----------------------------------------------
+   Location Timestamp Display
+   ----------------------------------------------- */
+.loc-time {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.loc-time .time-icon {
+  font-size: 13px;
+}
+
+/* -----------------------------------------------
+   Location Section — Collapsible (shared)
+   ----------------------------------------------- */
+.loc-section {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elevation-1);
+  margin-bottom: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+}
+
+.loc-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  user-select: none;
+  transition: background var(--transition-fast);
+}
+
+.loc-section-title:hover {
+  background: var(--bg-hover);
+}
+
+.loc-section-title .title-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.loc-section-title .section-icon {
+  font-size: 18px;
+  color: var(--color-primary);
+}
+
+.loc-section-arrow {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  transition: transform var(--transition-base);
+}
+
+.loc-section-title.open .loc-section-arrow {
+  transform: rotate(180deg);
+}
+
+.loc-section-body {
+  display: none;
+  padding: 16px 20px;
+  border-top: 1px solid var(--border-light);
+  background: var(--bg-muted);
+}
+
+.loc-section-body.open {
+  display: block;
+}
+
+/* -----------------------------------------------
+   Pay Section Arrow (shared with oauth)
+   ----------------------------------------------- */
+.pay-section-arrow {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  transition: transform var(--transition-fast);
+  display: inline-block;
+}
+
+/* -----------------------------------------------
+   Location Form Row
+   ----------------------------------------------- */
+.loc-form-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.loc-form-row .form-group {
+  flex: 1;
+  min-width: 180px;
+  margin-bottom: 0;
+}
+
+.loc-form-row .form-control {
+  width: 100%;
+  padding: 9px 12px;
+  font-size: 13px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.loc-form-row .form-control:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+/* -----------------------------------------------
+   Responsive
+   ----------------------------------------------- */
+@media (max-width: 768px) {
+  .loc-search-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .loc-search-input {
+    max-width: 100%;
+  }
+
+  .loc-user-card .detail-row {
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 14px;
+  }
+
+  .loc-user-card .detail-label {
+    width: auto;
+  }
+
+  .loc-coordinates {
+    flex-direction: column;
+  }
+
+  .loc-coordinate-box {
+    min-width: unset;
+  }
+
+  .loc-form-row {
+    flex-direction: column;
+  }
+
+  .loc-form-row .form-group {
+    min-width: unset;
+  }
+
+  .loc-map-placeholder {
+    height: 160px;
+  }
+}
+
+@media (max-width: 480px) {
+  .loc-card-header {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .loc-user-card .detail-row {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .loc-user-card .detail-value {
+    font-size: 11px;
+  }
+}
+
+/* -----------------------------------------------
+   Location Stats Row
+   ----------------------------------------------- */
+.loc-stats-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.loc-stat-card {
+  flex: 1;
+  min-width: 160px;
+  padding: 16px 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.loc-stat-card .stat-label {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-bottom: 6px;
+}
+
+.loc-stat-card .stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+}
+
+/* -----------------------------------------------
+   Danger outline button (for cleanup)
+   ----------------------------------------------- */
+.btn-danger-outline {
+  padding: 9px 18px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid var(--color-danger);
+  color: var(--color-danger);
+  background: transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.btn-danger-outline:hover {
+  background: var(--color-danger);
+  color: #fff;
+}
+
+/* -----------------------------------------------
+   Text colors
+   ----------------------------------------------- */
+.text-success { color: var(--color-success, #16a34a); }
+.text-danger { color: var(--color-danger); }

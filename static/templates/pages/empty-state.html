@@ -1,0 +1,7 @@
+<div class="empty-state">
+  <div class="empty-icon">{{icon}}</div>
+  <div class="empty-text">{{message}}</div>
+  {{#showRetry}}
+  <button class="btn btn-primary" onclick="AdminModule.render(document.getElementById('pageContent'))">重试</button>
+  {{/showRetry}}
+</div>

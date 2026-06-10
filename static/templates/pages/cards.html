@@ -1,0 +1,54 @@
+<!--
+  卡券管理页面模板
+  支持卡券创建、核销和用户卡券查询
+-->
+<div class="page-header">
+  <h2 class="page-title">卡券管理</h2>
+</div>
+
+<div class="menu-toolbar">
+  <div class="menu-toolbar-left">
+    <button class="btn btn-primary" id="btnCreateCard">创建卡券</button>
+    <button class="btn btn-outline" id="btnConsumeCard">核销 Code</button>
+  </div>
+  <div class="menu-toolbar-right">
+    <div class="search-box" style="max-width:280px;">
+      <input type="text" id="cardSearchInput" placeholder="搜索卡券..." value="" class="form-control">
+      <button class="btn btn-outline btn-sm" id="cardSearchBtn">搜索</button>
+    </div>
+  </div>
+</div>
+
+<!-- 用户卡券查询 -->
+<div class="card-user-search" style="margin-bottom:16px;padding:16px;background:var(--bg-card);border-radius:var(--radius-lg);">
+  <div class="form-inline">
+    <div class="form-group">
+      <label style="font-size:13px;font-weight:600;">用户 OpenID</label>
+      <input class="form-control" type="text" id="cardUserOpenid" placeholder="输入用户 OpenID" style="min-width:280px;">
+    </div>
+    <button class="btn btn-outline" id="btnQueryUserCards">查询用户卡券</button>
+  </div>
+  <div id="userCardsResult" style="margin-top:12px;"></div>
+</div>
+
+<div class="card" style="padding:16px;">
+  <div class="card-table-container" id="cardTableContainer">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>卡券 ID</th>
+          <th>卡券名称</th>
+          <th>卡券类型</th>
+          <th>状态</th>
+          <th>有效期</th>
+          <th>库存</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody id="cardTableBody">
+        <!-- 由JS动态渲染 -->
+      </tbody>
+    </table>
+  </div>
+  <div class="pagination" id="cardPagination"></div>
+</div>

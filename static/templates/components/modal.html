@@ -1,0 +1,13 @@
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">{{title}}</span>
+      <button class="modal-close" onclick="Admin.closeModal()">×</button>
+    </div>
+    <div class="modal-body" id="modalBody">{{{body}}}</div>
+    <div class="modal-footer" id="modalFooter">
+      <button class="btn btn-outline" onclick="Admin.closeModal()">取消</button>
+      <button class="btn btn-primary" id="modalConfirmBtn">{{confirmText}}</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>微信公众号管理系统</title>
+  <link rel="icon" type="image/svg+xml" href="/static/img/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <!-- 公共样式：按依赖顺序 -->
+  <link rel="stylesheet" href="/static/css/_variables.css">
+  <link rel="stylesheet" href="/static/css/_reset.css">
+  <link rel="stylesheet" href="/static/css/_animations.css">
+  <!-- 布局 -->
+  <link rel="stylesheet" href="/static/css/_layout.css">
+  <!-- 通用组件 -->
+  <link rel="stylesheet" href="/static/css/_buttons.css">
+  <link rel="stylesheet" href="/static/css/_table.css">
+  <link rel="stylesheet" href="/static/css/_pagination.css">
+  <link rel="stylesheet" href="/static/css/_modal.css">
+  <link rel="stylesheet" href="/static/css/_form.css">
+  <link rel="stylesheet" href="/static/css/_toast.css">
+  <link rel="stylesheet" href="/static/css/_loading.css">
+  <link rel="stylesheet" href="/static/css/_drawer.css">
+  <link rel="stylesheet" href="/static/css/_misc.css">
+  <link rel="stylesheet" href="/static/css/_utilities.css">
+  <!-- 响应式 -->
+  <link rel="stylesheet" href="/static/css/_responsive.css">
+  <!-- 业务模块 -->
+  <link rel="stylesheet" href="/static/css/_module-dashboard.css">
+  <link rel="stylesheet" href="/static/css/_module-menu.css">
+  <link rel="stylesheet" href="/static/css/_module-media.css">
+  <link rel="stylesheet" href="/static/css/_module-thumb-picker.css">
+  <link rel="stylesheet" href="/static/css/_module-stats.css">
+  <link rel="stylesheet" href="/static/css/_module-payment.css">
+  <link rel="stylesheet" href="/static/css/_module-conversation.css">
+  <link rel="stylesheet" href="/static/css/_module-location.css">
+  <!-- 认证页面 -->
+  <link rel="stylesheet" href="/static/css/auth.css">
+  <script>window.SYSTEM_TITLE = '微信公众号管理系统';</script>
+</head>
+<body>
+  <div id="app"></div>
+  <div class="login-toast" id="loginToast"></div>
+
+  <!-- 登录表单 -->
+  <div id="loginBox" class="auth-page" style="display:none;">
+    <div class="login-container">
+      <div class="login-logo">
+        <img src="/static/img/logo.svg" alt="logo">
+        <h1>微信公众号管理系统</h1>
+      </div>
+      <form class="login-form" id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>用户名</label>
+          <input type="text" name="username" placeholder="请输入用户名" required autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label>密码</label>
+          <input type="password" name="password" placeholder="请输入密码" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn-login" id="loginBtn">登录</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 移动端遮罩层 -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/utils.js"></script>
+  <script src="/static/js/ws-shared.js"></script>
+  <script src="/static/js/templates.js"></script>
+  <script src="/static/js/utils-components.js"></script>
+  <script src="/static/js/admin.js"></script>
+  <script>
+    function showToast(msg, type) {
+      var toast = document.getElementById('loginToast');
+      toast.textContent = msg;
+      toast.className = 'login-toast show ' + (type === 'error' ? 'error' : 'success');
+      setTimeout(function() {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      var form = e.target;
+      var btn = document.getElementById('loginBtn');
+      var fd = new FormData(form);
+      var data = { username: fd.get('username'), password: fd.get('password') };
+
+      btn.disabled = true;
+      btn.textContent = '登录中...';
+
+      try {
+        var resp = await fetch('/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        var json = await resp.json();
+
+        if (resp.ok && json.code === 0) {
+          localStorage.setItem('admin_token', json.data.token);
+          localStorage.setItem('admin_user', JSON.stringify(json.data.user || {}));
+          showToast('登录成功', 'success');
+          setTimeout(function() {
+            window.location.reload();
+          }, 500);
+        } else {
+          showToast(json.msg || json.message || '登录失败', 'error');
+          btn.disabled = false;
+          btn.textContent = '登录';
+        }
+      } catch(err) {
+        showToast('网络错误，请重试', 'error');
+        btn.disabled = false;
+        btn.textContent = '登录';
+      }
+    }
+
+    // 根据登录状态显示登录表单或管理后台
+    var isLoginPage = !localStorage.getItem('admin_token');
+    if (isLoginPage) {
+      document.getElementById('loginBox').style.display = 'flex';
+      // 如果是从掉线跳转过来的，显示过期提示
+      if (window.location.search.indexOf('expired=1') !== -1) {
+        showToast('会话已过期，请重新登录', 'error');
+        // 清除 URL 参数，防止刷新页面重复提示
+        if (window.history.replaceState) {
+          window.history.replaceState({}, '', '/admin');
+        }
+      }
+    }
+  </script>
+</body>
+</html>

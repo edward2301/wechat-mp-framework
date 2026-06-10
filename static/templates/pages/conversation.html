@@ -1,0 +1,125 @@
+<!--
+  客服会话管理页面模板
+  双 Tab 子页面：会话管理 / 异常管理
+-->
+<div class="page-header">
+  <h2 class="page-title">客服会话管理</h2>
+  <span class="page-subtitle">{{pageLabel}}</span>
+</div>
+
+<div class="pay-tabs" id="convTabs">
+  <button class="pay-tab {{#isSessions}}active{{/isSessions}}" data-tab="sessions">会话管理</button>
+  <button class="pay-tab {{#isExceptions}}active{{/isExceptions}}" data-tab="exceptions">异常管理</button>
+</div>
+
+<!-- 会话管理 -->
+<div class="pay-tab-content" id="convTabSessions">
+  <div class="stats-grid" id="sessionStatsGrid">
+    <div class="stat-card">
+      <div class="stat-label">进行中会话</div>
+      <div class="stat-value">{{activeSessions}}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">今日会话</div>
+      <div class="stat-value">{{todaySessions}}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">在线客服</div>
+      <div class="stat-value">{{onlineStaff}}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">平均响应</div>
+      <div class="stat-value">{{avgResponse}}</div>
+    </div>
+  </div>
+
+  <div class="table-toolbar">
+    <div class="search-box" style="max-width:320px;">
+      <input type="text" id="sessionSearchInput" placeholder="搜索用户 OpenID..." class="form-control">
+      <select class="form-control" id="sessionStatusFilter" style="width:auto;display:inline-block;">
+        <option value="">全部状态</option>
+        <option value="active">进行中</option>
+        <option value="closed">已关闭</option>
+      </select>
+      <button class="btn btn-outline btn-sm" id="sessionSearchBtn">搜索</button>
+    </div>
+  </div>
+
+  <div class="card" style="padding:16px;">
+    <div id="sessionTableContainer">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>用户 OpenID</th>
+            <th>客服账号</th>
+            <th>状态</th>
+            <th>消息数</th>
+            <th>创建时间</th>
+            <th>最后消息</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="sessionTableBody">
+          <!-- 由JS动态渲染 -->
+        </tbody>
+      </table>
+    </div>
+    <div class="pagination" id="sessionPagination"></div>
+  </div>
+</div>
+
+<!-- 异常管理 -->
+<div class="pay-tab-content" id="convTabExceptions" style="display:none;">
+  <div class="stats-grid" id="exceptionStatsGrid">
+    <div class="stat-card">
+      <div class="stat-label">待处理异常</div>
+      <div class="stat-value">{{pendingExceptions}}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">今日新增</div>
+      <div class="stat-value">{{todayExceptions}}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">已处理</div>
+      <div class="stat-value">{{resolvedExceptions}}</div>
+    </div>
+  </div>
+
+  <div class="table-toolbar">
+    <div class="search-box" style="max-width:340px;">
+      <select class="form-control" id="exceptionTypeFilter" style="width:auto;display:inline-block;">
+        <option value="">全部类型</option>
+        {{#exceptionTypes}}
+        <option value="{{value}}">{{label}}</option>
+        {{/exceptionTypes}}
+      </select>
+      <select class="form-control" id="exceptionStatusFilter" style="width:auto;display:inline-block;">
+        <option value="">全部状态</option>
+        <option value="pending">待处理</option>
+        <option value="resolved">已处理</option>
+      </select>
+      <button class="btn btn-outline btn-sm" id="exceptionSearchBtn">筛选</button>
+    </div>
+  </div>
+
+  <div class="card" style="padding:16px;">
+    <div id="exceptionTableContainer">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>异常 ID</th>
+            <th>用户 OpenID</th>
+            <th>异常类型</th>
+            <th>状态</th>
+            <th>创建时间</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="exceptionTableBody">
+          <!-- 由JS动态渲染 -->
+        </tbody>
+      </table>
+    </div>
+    <div class="pagination" id="exceptionPagination"></div>
+  </div>
+</div>

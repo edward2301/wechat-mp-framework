@@ -1,0 +1,127 @@
+/* ============================================================
+   CSS Variables — Material Design 3 Inspired Design Tokens
+   ============================================================ */
+
+:root {
+  /* MUI Primary Palette - Teal/Green (WeChat-inspired) */
+  --md-primary: #00796b;
+  --md-primary-light: #48a999;
+  --md-primary-dark: #004c40;
+  --md-primary-container: #b2dfdb;
+  --md-on-primary-container: #00251a;
+
+  /* MUI Secondary */
+  --md-secondary: #625b71;
+  --md-secondary-container: #e8def8;
+  --md-tertiary: #7d5260;
+  --md-tertiary-container: #ffd8e4;
+
+  /* MUI Error */
+  --md-error: #b3261e;
+  --md-error-container: #f9dedc;
+
+  /* MUI Surface & Background */
+  --md-surface: #ffffff;
+  --md-surface-dim: #ded8d1;
+  --md-surface-container-lowest: #ffffff;
+  --md-surface-container-low: #f7f2eb;
+  --md-surface-container: #f2ece6;
+  --md-surface-container-high: #ece6e0;
+  --md-surface-container-highest: #e6e0d9;
+  --md-surface-bright: #fef7ff;
+  --md-surface-variant: #e7e0ec;
+  --md-on-surface-variant: #49454f;
+  --md-outline: #79747e;
+  --md-outline-variant: #cac4d0;
+
+  /* Legacy alias (maintain compatibility) */
+  --color-primary: var(--md-primary);
+  --color-primary-hover: var(--md-primary-light);
+  --color-primary-active: var(--md-primary-dark);
+  --color-primary-light: rgba(0, 121, 107, 0.1);
+  --color-primary-subtle: rgba(0, 121, 107, 0.04);
+
+  /* Semantic colors */
+  --color-danger: var(--md-error);
+  --color-danger-hover: #9c3a30;
+  --color-danger-light: rgba(179, 38, 30, 0.08);
+  --color-warning: #e65100;
+  --color-warning-hover: #bf360c;
+  --color-warning-light: rgba(230, 81, 0, 0.1);
+  --color-info: #0288d1;
+  --color-info-hover: #01579b;
+  --color-info-light: rgba(2, 136, 209, 0.08);
+  --color-success: #2e7d32;
+  --color-success-light: rgba(46, 125, 50, 0.08);
+
+  /* Background */
+  --bg-page: #f5f5f5;
+  --bg-card: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-hover: rgba(0, 0, 0, 0.04);
+  --bg-active: rgba(0, 0, 0, 0.08);
+  --bg-muted: #fafafa;
+
+  /* Sidebar - MUI Navigation Drawer */
+  --sidebar-bg: #ffffff;
+  --sidebar-bg-hover: rgba(0, 121, 107, 0.06);
+  --sidebar-bg-active: rgba(0, 121, 107, 0.12);
+  --sidebar-text: #49454f;
+  --sidebar-text-hover: var(--md-primary-dark);
+  --sidebar-text-active: var(--md-primary);
+  --sidebar-border: #e0e0e0;
+  --sidebar-width: 280px;
+  --sidebar-collapsed-width: 72px;
+
+  /* Navbar - MUI TopAppBar */
+  --navbar-bg: #ffffff;
+  --navbar-shadow: 0 2px 4px -1px rgba(0,0,0,0.2), 0 4px 5px 0 rgba(0,0,0,0.14);
+  --navbar-height: 64px;
+
+  /* Text colors */
+  --text-primary: rgba(0, 0, 0, 0.87);
+  --text-secondary: rgba(0, 0, 0, 0.6);
+  --text-tertiary: rgba(0, 0, 0, 0.38);
+  --text-muted: #9e9e9e;
+  --text-inverse: #ffffff;
+
+  /* Border */
+  --border-light: #f0f0f0;
+  --border-default: #e0e0e0;
+  --border-strong: #bdbdbd;
+
+  /* MUI Elevation shadows */
+  --elevation-0: none;
+  --elevation-1: 0 1px 2px rgba(0,0,0,0.3), 0 1px 3px 1px rgba(0,0,0,0.15);
+  --elevation-2: 0 1px 2px rgba(0,0,0,0.3), 0 2px 6px 2px rgba(0,0,0,0.15);
+  --elevation-3: 0 4px 8px 3px rgba(0,0,0,0.15), 0 1px 3px rgba(0,0,0,0.3);
+  --elevation-4: 0 6px 10px 4px rgba(0,0,0,0.15), 0 2px 3px rgba(0,0,0,0.12);
+  --elevation-5: 0 8px 12px 6px rgba(0,0,0,0.15), 0 4px 3px rgba(0,0,0,0.12);
+
+  /* Radius - MUI standard */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Spacing - 8px grid */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* Transition */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Font */
+  --font-sans: "Roboto", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+  --font-mono: "Roboto Mono", "SF Mono", "Consolas", monospace;
+}

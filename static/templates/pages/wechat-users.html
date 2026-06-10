@@ -1,0 +1,81 @@
+<!--
+  微信用户管理页面模板
+  粉丝列表、搜索、筛选、批量操作（打标签/移入黑名单）
+-->
+<div class="page-header">
+  <h2 class="page-title">微信用户</h2>
+</div>
+
+<div class="stats-grid" id="wechatUserStatsGrid">
+  <div class="stat-card">
+    <div class="stat-label">总关注数</div>
+    <div class="stat-value">{{totalUsers}}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">今日新增</div>
+    <div class="stat-value accent-green">{{todayNew}}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">今日取关</div>
+    <div class="stat-value accent-red">{{todayUnsubscribe}}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">黑名单</div>
+    <div class="stat-value">{{blacklistCount}}</div>
+  </div>
+</div>
+
+<div class="table-toolbar">
+  <div class="menu-toolbar-left">
+    <select class="form-control" id="userTagFilter" style="width:auto;display:inline-block;">
+      <option value="">全部标签</option>
+      {{#tagOptions}}
+      <option value="{{id}}">{{name}}</option>
+      {{/tagOptions}}
+    </select>
+  </div>
+  <div class="menu-toolbar-right">
+    <div class="search-box" style="max-width:320px;">
+      <input type="text" id="wechatUserSearchInput" placeholder="搜索 OpenID / 昵称..." class="form-control">
+      <select class="form-control" id="userSexFilter" style="width:auto;display:inline-block;">
+        <option value="">全部性别</option>
+        <option value="1">男</option>
+        <option value="2">女</option>
+        <option value="0">未知</option>
+      </select>
+      <button class="btn btn-outline btn-sm" id="wechatUserSearchBtn">搜索</button>
+    </div>
+  </div>
+</div>
+
+<!-- 批量操作栏 -->
+<div class="batch-action-bar" id="userBatchActionBar" style="display:none;">
+  <span class="batch-selected-text">已选择 <strong id="userSelectedCount">0</strong> 位用户</span>
+  <button class="btn btn-outline btn-sm" id="btnBatchTag">批量打标签</button>
+  <button class="btn btn-outline btn-sm" id="btnBatchBlacklist">批量拉黑</button>
+  <button class="btn btn-text btn-sm" id="btnBatchClear">取消选择</button>
+</div>
+
+<div class="card" style="padding:16px;">
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th><input type="checkbox" id="userSelectAll" title="全选"></th>
+          <th>头像</th>
+          <th>OpenID</th>
+          <th>昵称</th>
+          <th>性别</th>
+          <th>地区</th>
+          <th>关注时间</th>
+          <th>标签</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody id="wechatUserTableBody">
+        <!-- 由JS动态渲染 -->
+      </tbody>
+    </table>
+  </div>
+  <div class="pagination-bar" id="wechatUserPagination"></div>
+</div>

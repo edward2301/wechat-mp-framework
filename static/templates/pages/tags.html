@@ -1,0 +1,24 @@
+<div class="page-header">
+  <div class="page-title">用户标签</div>
+  <button class="btn btn-primary" id="createTagBtn">+ 新建标签</button>
+</div>
+<div class="card" style="padding:16px;">
+  <div class="tag-list" id="tagList">
+    <!-- 由JS动态渲染 -->
+  </div>
+</div>
+<div style="margin-top:16px;">
+  <div class="card" style="padding:16px;">
+    <div style="font-size:13px;font-weight:600;margin-bottom:12px;color:var(--text-secondary);">标签关联用户</div>
+    <div style="display:flex;gap:8px;">
+      <select class="form-control" id="tagSelect" style="max-width:200px;">
+        <option value="">选择标签</option>
+        {{#tagOptions}}
+        <option value="{{value}}">{{label}}</option>
+        {{/tagOptions}}
+      </select>
+      <button class="btn btn-outline" id="viewTagUsersBtn">查看用户</button>
+    </div>
+    <div id="tagUsersList" style="margin-top:12px;"></div>
+  </div>
+</div>

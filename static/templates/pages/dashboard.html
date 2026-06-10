@@ -1,0 +1,167 @@
+<!--
+  仪表盘页面模板 — 兜底骨架
+  正常流程由 dashboard.js 动态渲染覆盖，此模板仅在 JS 加载前短暂展示
+-->
+<div class="dash-container">
+
+<div class="dash-layout">
+
+<div class="dash-main">
+
+<div class="dash-welcome">
+  <div class="dash-welcome-stripes"></div>
+  <div class="dash-welcome-inner">
+    <div class="dash-welcome-text">
+      <div class="dash-welcome-greeting">数据总览</div>
+      <div class="dash-welcome-title">微信公众号管理系统</div>
+      <div class="dash-welcome-sub">实时数据监控 · 全面掌握公众号运营动态</div>
+    </div>
+    <div class="dash-welcome-date">
+      <div class="date-day">--</div>
+      <div class="date-weekday">----年-月 · 星期-</div>
+    </div>
+  </div>
+</div>
+
+<div class="dash-stats-grid">
+  <div class="dash-stat-card accent-blue">
+    <div class="dash-stat-header">
+      <div class="dash-stat-icon">👥</div>
+      <div class="dash-stat-label">总用户数</div>
+    </div>
+    <div class="dash-stat-value">--</div>
+    <div class="dash-stat-footer"><span>所有已关注用户</span></div>
+  </div>
+  <div class="dash-stat-card accent-green">
+    <div class="dash-stat-header">
+      <div class="dash-stat-icon">🟢</div>
+      <div class="dash-stat-label">活跃用户</div>
+    </div>
+    <div class="dash-stat-value">--</div>
+    <div class="dash-stat-footer"><span>近 30 天有互动行为的用户</span></div>
+  </div>
+  <div class="dash-stat-card accent-orange">
+    <div class="dash-stat-header">
+      <div class="dash-stat-icon">✨</div>
+      <div class="dash-stat-label">今日新增</div>
+    </div>
+    <div class="dash-stat-value">--</div>
+    <div class="dash-stat-footer"><span>今日新关注用户</span></div>
+  </div>
+  <div class="dash-stat-card accent-purple">
+    <div class="dash-stat-header">
+      <div class="dash-stat-icon">💬</div>
+      <div class="dash-stat-label">今日消息</div>
+    </div>
+    <div class="dash-stat-value">--</div>
+    <div class="dash-stat-footer"><span>今日收发消息总数</span></div>
+  </div>
+  <div class="dash-stat-card accent-teal">
+    <div class="dash-stat-header">
+      <div class="dash-stat-icon">🔑</div>
+      <div class="dash-stat-label">关键词回复</div>
+    </div>
+    <div class="dash-stat-value">--</div>
+    <div class="dash-stat-footer"><span>已配置的自动回复规则</span></div>
+  </div>
+</div>
+
+<div class="dash-section" style="margin-bottom:0;">
+  <div class="dash-section-header">
+    <h2 class="dash-section-title"><span class="title-icon">⚡</span>快捷入口</h2>
+  </div>
+  <div class="dash-quick-actions">
+    <div class="dash-quick-action" data-hash="#/system/users">
+      <div class="qa-icon-wrap">👤</div>
+      <div class="qa-label">系统用户</div>
+      <div class="qa-hint">后台账号管理</div>
+    </div>
+    <div class="dash-quick-action" data-hash="#/wechat/users">
+      <div class="qa-icon-wrap">👥</div>
+      <div class="qa-label">微信用户</div>
+      <div class="qa-hint">粉丝管理与标签</div>
+    </div>
+    <div class="dash-quick-action" data-hash="#/wechat/menu">
+      <div class="qa-icon-wrap">📱</div>
+      <div class="qa-label">自定义菜单</div>
+      <div class="qa-hint">公众号菜单配置</div>
+    </div>
+    <div class="dash-quick-action" data-hash="#/wechat/keywords">
+      <div class="qa-icon-wrap">🔑</div>
+      <div class="qa-label">关键词回复</div>
+      <div class="qa-hint">自动回复规则</div>
+    </div>
+    <div class="dash-quick-action" data-hash="#/statistics/overview">
+      <div class="qa-icon-wrap">📈</div>
+      <div class="qa-label">数据统计</div>
+      <div class="qa-hint">数据分析报表</div>
+    </div>
+    <div class="dash-quick-action" data-hash="#/wechat/media">
+      <div class="qa-icon-wrap">🖼️</div>
+      <div class="qa-label">素材</div>
+      <div class="qa-hint">图文素材库</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .dash-main -->
+
+<div class="dash-sidebar">
+
+<div class="dash-section" style="margin-bottom:0;">
+  <div class="dash-section-header">
+    <h2 class="dash-section-title"><span class="title-icon">ℹ️</span>运行概况</h2>
+  </div>
+  <div class="dash-info-card">
+    <div class="dash-info-list">
+      <div class="dash-info-item">
+        <div class="info-icon">📡</div>
+        <div class="info-content">
+          <div class="info-label">公众号类型</div>
+          <div class="info-value">--</div>
+        </div>
+      </div>
+      <div class="dash-info-item">
+        <div class="info-icon">🔗</div>
+        <div class="info-content">
+          <div class="info-label">微信 API</div>
+          <div class="info-value">--</div>
+        </div>
+      </div>
+      <div class="dash-info-item">
+        <div class="info-icon">⚡</div>
+        <div class="info-content">
+          <div class="info-label">Redis 缓存</div>
+          <div class="info-value">--</div>
+        </div>
+      </div>
+      <div class="dash-info-item">
+        <div class="info-icon">🗄️</div>
+        <div class="info-content">
+          <div class="info-label">数据库</div>
+          <div class="info-value">--</div>
+        </div>
+      </div>
+      <div class="dash-info-item">
+        <div class="info-icon">💾</div>
+        <div class="info-content">
+          <div class="info-label">MinIO 存储</div>
+          <div class="info-value">--</div>
+        </div>
+      </div>
+      <div class="dash-info-item">
+        <div class="info-icon">📨</div>
+        <div class="info-content">
+          <div class="info-label">消息队列</div>
+          <div class="info-value">--</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .dash-sidebar -->
+
+</div><!-- .dash-layout -->
+
+</div><!-- .dash-container -->

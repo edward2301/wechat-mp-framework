@@ -1,0 +1,53 @@
+<!--
+  群发消息页面模板
+  支持按标签群发、预览、发送速度设置、统计查看
+-->
+<div class="page-header">
+  <h2 class="page-title">群发消息</h2>
+</div>
+
+<div class="stats-grid" id="massStatsGrid">
+  <div class="stat-card">
+    <div class="stat-label">今日群发</div>
+    <div class="stat-value">{{todayCount}}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">成功送达</div>
+    <div class="stat-value">{{successCount}}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">发送失败</div>
+    <div class="stat-value">{{failCount}}</div>
+  </div>
+</div>
+
+<div class="menu-toolbar">
+  <div class="menu-toolbar-left">
+    <button class="btn btn-primary" id="btnNewMassSend">新建群发</button>
+  </div>
+  <div class="menu-toolbar-right">
+    <button class="btn btn-outline" id="btnMassSpeed">发送速度</button>
+    <button class="btn btn-outline" id="btnMassPreview">预览群发</button>
+  </div>
+</div>
+
+<div class="card" style="padding:16px;">
+  <div id="massTableContainer">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>消息 ID</th>
+          <th>发送类型</th>
+          <th>发送状态</th>
+          <th>目标标签</th>
+          <th>发送时间</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody id="massTableBody">
+        <!-- 由JS动态渲染 -->
+      </tbody>
+    </table>
+  </div>
+  <div class="pagination" id="massPagination"></div>
+</div>

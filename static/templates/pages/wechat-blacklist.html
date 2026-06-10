@@ -1,0 +1,59 @@
+<!--
+  黑名单管理页面模板
+  管理被拉黑的粉丝列表，支持从黑名单移除
+-->
+<div class="page-header">
+  <h2 class="page-title">黑名单</h2>
+</div>
+
+<div class="stats-grid" id="blacklistStatsGrid">
+  <div class="stat-card">
+    <div class="stat-label">黑名单总数</div>
+    <div class="stat-value">{{totalCount}}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">本周新增</div>
+    <div class="stat-value">{{weekCount}}</div>
+  </div>
+</div>
+
+<div class="table-toolbar">
+  <div class="menu-toolbar-left">
+  </div>
+  <div class="menu-toolbar-right">
+    <div class="search-box" style="max-width:300px;">
+      <input type="text" id="blacklistSearchInput" placeholder="搜索 OpenID / 昵称..." class="form-control">
+      <button class="btn btn-outline btn-sm" id="blacklistSearchBtn">搜索</button>
+    </div>
+  </div>
+</div>
+
+<!-- 批量操作栏 -->
+<div class="batch-action-bar" id="blacklistBatchActionBar" style="display:none;">
+  <span class="batch-selected-text">已选择 <strong id="blacklistSelectedCount">0</strong> 位用户</span>
+  <button class="btn btn-outline btn-sm" id="btnBatchRemoveBlacklist">批量移除黑名单</button>
+  <button class="btn btn-text btn-sm" id="btnBlacklistBatchClear">取消选择</button>
+</div>
+
+<div class="card" style="padding:16px;">
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th><input type="checkbox" id="blacklistSelectAll" title="全选"></th>
+          <th>头像</th>
+          <th>OpenID</th>
+          <th>昵称</th>
+          <th>性别</th>
+          <th>地区</th>
+          <th>拉黑时间</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody id="blacklistTableBody">
+        <!-- 由JS动态渲染 -->
+      </tbody>
+    </table>
+  </div>
+  <div class="pagination-bar" id="blacklistPagination"></div>
+</div>

@@ -1,0 +1,444 @@
+/* ============================================================
+   Module: QRCode — 二维码管理
+   ============================================================ */
+
+/* -----------------------------------------------
+   QR Code Table Container
+   ----------------------------------------------- */
+.qrcode-list-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.qrcode-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border-light);
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.qrcode-count-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  padding: 4px 12px;
+  background: var(--bg-muted);
+  border-radius: var(--radius-full);
+}
+
+.qrcode-count-badge strong {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+/* -----------------------------------------------
+   QR Type Badge
+   ----------------------------------------------- */
+.qr-type-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.qr-type-badge.temp {
+  background: var(--color-info-light);
+  color: var(--color-info);
+}
+
+.qr-type-badge.perm {
+  background: var(--color-success-light);
+  color: var(--color-success);
+}
+
+.qr-type-badge.expired {
+  background: var(--color-danger-light);
+  color: var(--color-danger);
+}
+
+/* -----------------------------------------------
+   QR Ticket Display
+   ----------------------------------------------- */
+.qr-ticket-cell {
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+  background: var(--bg-muted);
+  padding: 2px 6px;
+  border-radius: 3px;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* -----------------------------------------------
+   QR Scene Value
+   ----------------------------------------------- */
+.qr-scene-value {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+/* -----------------------------------------------
+   QR Scan Count Display
+   ----------------------------------------------- */
+.qr-scan-count {
+  display: inline-block;
+  min-width: 32px;
+  text-align: center;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.qr-scan-count.zero {
+  color: var(--text-tertiary);
+}
+
+/* -----------------------------------------------
+   QR Table Actions
+   ----------------------------------------------- */
+.qr-table-actions {
+  display: flex;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.qr-table-actions .btn-text {
+  font-size: 12px;
+  padding: 2px 6px;
+  color: var(--text-secondary);
+  transition: color var(--transition-fast);
+}
+
+.qr-table-actions .btn-text:hover {
+  color: var(--color-primary);
+}
+
+.qr-table-actions .btn-text.danger:hover {
+  color: var(--color-danger);
+}
+
+/* -----------------------------------------------
+   QR Creation Form — Radio Options
+   ----------------------------------------------- */
+.qrcode-form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 18px;
+  padding: 16px 20px;
+  background: var(--bg-muted);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+}
+
+.qrcode-form-option {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  transition: color var(--transition-fast);
+  padding: 6px 0;
+}
+
+.qrcode-form-option:hover {
+  color: var(--text-primary);
+}
+
+.qrcode-form-option input[type="radio"] {
+  accent-color: var(--color-primary);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.qrcode-form-option input[type="radio"]:checked + span {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* -----------------------------------------------
+   QR Creation — Field Container
+   ----------------------------------------------- */
+.qrcode-field-group {
+  margin-bottom: 14px;
+}
+
+.qrcode-field-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 6px;
+}
+
+.qrcode-field-label .required {
+  color: var(--color-danger);
+  margin-left: 2px;
+}
+
+.qrcode-field-input {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 13px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.qrcode-field-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+.qrcode-field-hint {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  margin-top: 4px;
+}
+
+/* -----------------------------------------------
+   QR Code Preview — Modal (极致清爽：仅图+按钮)
+   ----------------------------------------------- */
+.qr-preview-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8) var(--space-5);
+  gap: var(--space-3);
+}
+
+.qr-preview-loading-text {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.qr-preview-error {
+  padding: var(--space-6);
+}
+
+.qr-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.qr-preview-img {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-light);
+  background: #fff;
+  object-fit: contain;
+  padding: 4px;
+}
+
+.qr-preview-img--err {
+  filter: grayscale(1);
+  opacity: 0.3;
+}
+
+.qr-preview-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* -----------------------------------------------
+   QR Scan Logs Table
+   ----------------------------------------------- */
+.qr-logs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.qr-logs-table thead th {
+  padding: 10px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  border-bottom: 2px solid var(--border-light);
+  text-align: left;
+  background: var(--bg-muted);
+}
+
+.qr-logs-table tbody td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+
+.qr-logs-table tbody tr:hover {
+  background: var(--bg-hover);
+}
+
+.qr-logs-table .log-openid {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+  background: var(--bg-muted);
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.qr-logs-table .log-time {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.qr-logs-table .log-event-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: var(--radius-full);
+}
+
+.qr-logs-table .log-event-subscribe {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.qr-logs-table .log-event-scan {
+  background: var(--color-info-light);
+  color: var(--color-info);
+}
+
+/* Scan logs pagination inside modal */
+.qr-logs-pagination {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-light);
+}
+
+.qr-logs-pagination button {
+  min-width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-default);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.qr-logs-pagination button:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.qr-logs-pagination button.active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+
+/* -----------------------------------------------
+   QR Code — Page Extra (Cleanup Button Area)
+   ----------------------------------------------- */
+.qrcode-page-extra {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 10px 16px;
+  background: var(--bg-muted);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* -----------------------------------------------
+   Filter Inline Dropdown
+   ----------------------------------------------- */
+.filter-select-inline {
+  min-width: 140px;
+  padding: 8px 12px;
+  font-size: 13px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  outline: none;
+  cursor: pointer;
+  transition: border-color var(--transition-fast);
+}
+
+.filter-select-inline:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+/* -----------------------------------------------
+   QR Stats Grid Refinements
+   ----------------------------------------------- */
+.qrcode-stats-grid .stats-item {
+  cursor: default;
+}
+
+.qrcode-stats-grid .stats-num.primary {
+  color: var(--color-primary);
+}
+
+.qrcode-stats-grid .stats-num.info {
+  color: var(--color-info);
+}
+
+.qrcode-stats-grid .stats-num.warning {
+  color: var(--color-warning);
+}
+
+/* -----------------------------------------------
+   Responsive
+   ----------------------------------------------- */
+@media (max-width: 768px) {
+  .qr-preview-img {
+    width: 64px;
+    height: 64px;
+  }
+
+  .qrcode-form-row {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .qr-logs-table {
+    font-size: 11px;
+  }
+
+  .qr-logs-table thead th,
+  .qr-logs-table tbody td {
+    padding: 6px 8px;
+  }
+}

@@ -1,0 +1,418 @@
+/* ============================================================
+   Module: QRCode Stats — 二维码统计
+   ============================================================ */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.stats-item {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  box-shadow: var(--elevation-1);
+  padding: var(--space-4);
+  text-align: center;
+  transition: all var(--transition-fast);
+}
+
+.stats-item:hover {
+  box-shadow: var(--elevation-2);
+  transform: translateY(-1px);
+}
+
+.stats-item .stats-num {
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--text-primary);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.stats-item .stats-label {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-top: var(--space-1);
+}
+
+.test-panel {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elevation-1);
+  padding: var(--space-5);
+  margin-top: var(--space-5);
+}
+
+.test-panel .panel-title {
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: var(--space-3);
+  color: var(--text-primary);
+}
+
+.test-panel .test-input-row {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.test-panel .test-input-row input {
+  flex: 1;
+}
+
+.test-result-box {
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--bg-muted);
+}
+
+.test-result-box .result-label {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  margin-bottom: var(--space-1);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.test-result-box .result-value {
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+/* ============================================================
+   Module: Chart — 图表容器
+   ============================================================ */
+
+.chart-container {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elevation-1);
+  padding: 24px;
+  margin-bottom: 24px;
+  border: 1px solid var(--border-light);
+}
+
+.chart-container .chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.chart-container .chart-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.chart-box {
+  width: 100%;
+  height: 320px;
+}
+
+.chart-box-sm {
+  height: 220px;
+}
+
+/* Stats Tabs */
+.stats-tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 20px;
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 4px;
+  border: 1px solid var(--border-light);
+  overflow: hidden;
+}
+.stats-tab {
+  flex: 1;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  text-align: center;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.stats-tab:hover {
+  color: var(--text-secondary);
+  background: var(--bg-muted);
+}
+.stats-tab.active {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* Stats Filter */
+.stats-filter {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.stats-filter label {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.stats-filter input[type="date"] {
+  padding: 8px 12px;
+  font-size: 13px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  background: var(--bg-card);
+  outline: none;
+  transition: all var(--transition-fast);
+}
+
+.stats-filter input[type="date"]:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+/* ============================================================
+   Module: Template Builder — 模板消息构建器
+   ============================================================ */
+
+.template-fields {
+  margin-bottom: 16px;
+}
+
+.template-field-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.template-field-row input {
+  flex: 1;
+  padding: 9px 12px;
+  font-size: 13px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: all var(--transition-fast);
+}
+
+.template-field-row input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+.template-field-row .btn-text {
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   Module: Wizard — 群发向导
+   ============================================================ */
+
+.wizard-steps {
+  display: flex;
+  margin-bottom: 28px;
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 6px;
+  border: 1px solid var(--border-light);
+}
+
+.wizard-step {
+  flex: 1;
+  text-align: center;
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+}
+
+.wizard-step:hover {
+  color: var(--text-secondary);
+}
+
+.wizard-step.active {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.wizard-step.completed {
+  color: var(--color-success);
+}
+
+.wizard-step .step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  text-align: center;
+  border-radius: var(--radius-full);
+  background: var(--border-default);
+  color: var(--text-tertiary);
+  font-size: 12px;
+  margin-right: 8px;
+  font-weight: 600;
+}
+
+.wizard-step.active .step-num {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.wizard-step.completed .step-num {
+  background: var(--color-success);
+  color: #fff;
+}
+
+.wizard-step-content {
+  min-height: 320px;
+  padding: 24px;
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+}
+
+.wizard-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-light);
+}
+
+/* ============================================================
+   Module: Card Type — 卡券类型选择
+   ============================================================ */
+
+.card-type-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.card-type-item {
+  text-align: center;
+  padding: 24px 16px;
+  border: 2px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  background: var(--bg-card);
+}
+
+.card-type-item:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary-subtle);
+}
+
+.card-type-item.selected {
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+
+.card-type-item .card-type-icon {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.card-type-item .card-type-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* ============================================================
+   Module: Info Grid — 信息展示行
+   ============================================================ */
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.info-row {
+  display: flex;
+  padding: 12px 14px;
+  background: var(--bg-muted);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+}
+
+.info-row .info-label {
+  width: 90px;
+  font-size: 13px;
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+  font-weight: 500;
+}
+
+.info-row .info-value {
+  flex: 1;
+  font-size: 14px;
+  color: var(--text-primary);
+  word-break: break-all;
+}
+
+/* ============================================================
+   Module: Speed — 速度设置
+   ============================================================ */
+
+.speed-options {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.speed-option {
+  flex: 1;
+  min-width: 160px;
+  padding: 20px;
+  border: 2px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  background: var(--bg-card);
+}
+
+.speed-option:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary-subtle);
+}
+
+.speed-option.selected {
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+
+.speed-option .speed-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.speed-option .speed-label {
+  font-size: 13px;
+  color: var(--text-tertiary);
+  margin-top: 6px;
+}

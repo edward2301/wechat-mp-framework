@@ -1,0 +1,51 @@
+<!--
+  关键词回复页面模板
+  支持自动回复规则的增删改查和在线测试
+-->
+<div class="page-header">
+  <h2 class="page-title">关键词回复</h2>
+</div>
+
+<div class="table-toolbar">
+  <div class="menu-toolbar-left">
+    <button class="btn btn-primary" id="btnCreateKeyword">新建规则</button>
+  </div>
+  <div class="menu-toolbar-right">
+    <div class="search-box" style="max-width:260px;">
+      <input type="text" id="keywordSearchInput" placeholder="搜索关键词..." class="form-control">
+      <button class="btn btn-outline btn-sm" id="keywordSearchBtn">搜索</button>
+    </div>
+  </div>
+</div>
+
+<!-- 在线测试面板 -->
+<div class="test-panel" style="margin-bottom:16px;padding:16px;background:var(--bg-card);border-radius:var(--radius-lg);border:1px solid var(--border-color);">
+  <div style="font-size:13px;font-weight:600;margin-bottom:8px;color:var(--text-secondary);">在线测试</div>
+  <div class="form-inline">
+    <input class="form-control" type="text" id="testKeywordInput" placeholder="输入文本进行匹配测试" style="min-width:300px;">
+    <button class="btn btn-outline btn-sm" id="btnTestKeyword">测试</button>
+  </div>
+  <div id="testKeywordResult" style="margin-top:10px;"></div>
+</div>
+
+<div class="card" style="padding:16px;">
+  <div id="keywordTableContainer">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>关键词</th>
+          <th>匹配类型</th>
+          <th>回复类型</th>
+          <th>回复内容</th>
+          <th>状态</th>
+          <th>创建时间</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody id="keywordTableBody">
+        <!-- 由JS动态渲染 -->
+      </tbody>
+    </table>
+  </div>
+  <div class="pagination-bar" id="keywordPagination"></div>
+</div>

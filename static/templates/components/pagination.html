@@ -1,0 +1,11 @@
+<button class="page-btn" data-page="{{prevPage}}" {{#disabled}}disabled{{/disabled}}>上一页</button>
+{{#pages}}
+{{#isEllipsis}}
+<span class="page-btn" style="border:none;cursor:default;">…</span>
+{{/isEllipsis}}
+{{^isEllipsis}}
+<button class="page-btn{{#active}} active{{/active}}" data-page="{{page}}">{{page}}</button>
+{{/isEllipsis}}
+{{/pages}}
+<button class="page-btn" data-page="{{nextPage}}" {{#nextDisabled}}disabled{{/nextDisabled}}>下一页</button>
+<span class="page-info">共 {{totalCount}} 条</span>

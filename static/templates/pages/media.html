@@ -1,0 +1,35 @@
+<div class="page-header">
+  <h2 class="page-title">素材</h2>
+</div>
+<div class="upload-area" id="uploadArea">
+  <div class="upload-icon">📁</div>
+  <div class="upload-text">点击或拖拽文件到此处上传</div>
+  <div class="upload-hint">图片 (BMP/PNG/JPG/GIF) ≤ 2MB | 语音 (MP3/WMA/WAV/AMR) ≤ 2MB, ≤ 60s | 视频 (MP4) ≤ 10MB | 缩略图 (JPG) ≤ 64KB</div>
+  <input type="file" id="uploadFileInput" style="display:none;" accept="image/*,audio/*,video/*">
+</div>
+<div class="media-toolbar">
+  <div class="media-toolbar-left">
+    <select id="mediaTypeFilter" class="form-control" style="width:auto;display:inline-block;">
+      <option value="">全部类型</option>
+      <option value="image">图片</option>
+      <option value="voice">语音</option>
+      <option value="video">视频</option>
+      <option value="thumb">缩略图</option>
+      <option value="news">图文</option>
+    </select>
+    <div class="search-box" style="max-width:260px;">
+      <input type="text" id="mediaSearchInput" placeholder="搜索素材..." value="" class="form-control">
+      <button class="btn btn-outline btn-sm" id="mediaSearchBtn">搜索</button>
+    </div>
+  </div>
+  <div class="media-toolbar-right">
+    <button class="btn btn-outline btn-sm" id="mediaSyncBtn">从微信同步</button>
+    <div class="view-toggle">
+      <button class="view-btn active" id="viewGridBtn" title="网格视图">▦</button>
+      <button class="view-btn" id="viewTableBtn" title="列表视图">☰</button>
+    </div>
+  </div>
+</div>
+<div id="mediaCountBar" style="font-size:13px;color:var(--text-muted);margin-bottom:12px;"></div>
+<div id="mediaListContainer"></div>
+<div class="pagination" id="mediaPagination"></div>

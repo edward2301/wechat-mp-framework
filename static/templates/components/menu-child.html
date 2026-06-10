@@ -1,0 +1,11 @@
+<div class="menu-tree-child-item">
+  <span class="child-type">{{typeLabel}}</span>
+  <span class="child-name">{{menuName}}</span>
+  {{#keyDisplay}}
+  <span class="child-key" title="{{keyDisplay}}">{{keyDisplay}}</span>
+  {{/keyDisplay}}
+  <div class="child-actions">
+    <button class="btn btn-text btn-sm" data-menu-action="edit" data-id="{{id}}">✏️</button>
+    <button class="btn btn-text btn-sm danger" data-menu-action="delete" data-id="{{id}}" data-name="{{escapeName}}">🗑️</button>
+  </div>
+</div>

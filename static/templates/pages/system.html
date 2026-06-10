@@ -1,0 +1,142 @@
+<!--
+  系统监控页面模板
+  展示服务健康状态、运行指标、定时任务和系统信息
+-->
+<div class="page-header">
+  <h2 class="page-title">系统监控</h2>
+  <span class="page-subtitle">实时监控服务器状态与运行指标</span>
+</div>
+
+<!-- 健康告警条 -->
+<div class="sys-sticky-header" id="systemAlertBar" style="display:none;">
+  <div class="alert alert-warning" id="systemAlertContent">
+    <span class="alert-icon">⚠️</span>
+    <span id="systemAlertMessage">服务异常</span>
+  </div>
+</div>
+
+<!-- 服务状态 -->
+<div style="margin-bottom:20px;">
+  <div class="dash-section-title" style="margin-bottom:12px;">
+    <span class="title-icon">🟢</span>服务状态
+  </div>
+  <div class="info-grid sys-grid-3" id="serviceStatusGrid">
+    <div class="status-card">
+      <div class="status-card-header">
+        <span class="status-card-icon">🔗</span>
+        <span class="status-card-title">微信 API</span>
+      </div>
+      <div class="status-card-body">
+        <div class="status-indicator status-{{wechatStatus}}"></div>
+        <span class="status-text">{{wechatStatusText}}</span>
+      </div>
+    </div>
+    <div class="status-card">
+      <div class="status-card-header">
+        <span class="status-card-icon">⚡</span>
+        <span class="status-card-title">Redis 缓存</span>
+      </div>
+      <div class="status-card-body">
+        <div class="status-indicator status-{{redisStatus}}"></div>
+        <span class="status-text">{{redisStatusText}}</span>
+      </div>
+    </div>
+    <div class="status-card">
+      <div class="status-card-header">
+        <span class="status-card-icon">🗄️</span>
+        <span class="status-card-title">PostgreSQL</span>
+      </div>
+      <div class="status-card-body">
+        <div class="status-indicator status-{{dbStatus}}"></div>
+        <span class="status-text">{{dbStatusText}}</span>
+      </div>
+    </div>
+    <div class="status-card">
+      <div class="status-card-header">
+        <span class="status-card-icon">💾</span>
+        <span class="status-card-title">MinIO 存储</span>
+      </div>
+      <div class="status-card-body">
+        <div class="status-indicator status-{{minioStatus}}"></div>
+        <span class="status-text">{{minioStatusText}}</span>
+      </div>
+    </div>
+    <div class="status-card">
+      <div class="status-card-header">
+        <span class="status-card-icon">📨</span>
+        <span class="status-card-title">RabbitMQ</span>
+      </div>
+      <div class="status-card-body">
+        <div class="status-indicator status-{{mqStatus}}"></div>
+        <span class="status-text">{{mqStatusText}}</span>
+      </div>
+    </div>
+    <div class="status-card">
+      <div class="status-card-header">
+        <span class="status-card-icon">🌐</span>
+        <span class="status-card-title">WebSocket</span>
+      </div>
+      <div class="status-card-body">
+        <div class="status-indicator status-{{wsStatus}}"></div>
+        <span class="status-text">{{wsStatusText}}</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 系统信息 -->
+<div style="margin-bottom:20px;">
+  <div class="dash-section-title" style="margin-bottom:12px;">
+    <span class="title-icon">ℹ️</span>运行信息
+  </div>
+  <div class="info-grid sys-grid-3" id="systemInfoGrid">
+    <div class="detail-row">
+      <span class="detail-label">服务版本</span>
+      <span class="detail-value">{{version}}</span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label">运行时长</span>
+      <span class="detail-value">{{uptime}}</span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label">Go 版本</span>
+      <span class="detail-value">{{goVersion}}</span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label">Goroutine 数</span>
+      <span class="detail-value">{{goroutineCount}}</span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label">内存使用</span>
+      <span class="detail-value">{{memUsage}}</span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label">连接池状态</span>
+      <span class="detail-value">{{poolStatus}}</span>
+    </div>
+  </div>
+</div>
+
+<!-- 定时任务 -->
+<div style="margin-bottom:20px;">
+  <div class="dash-section-title" style="margin-bottom:12px;">
+    <span class="title-icon">⏱️</span>定时任务
+  </div>
+  <div class="card" style="padding:16px;">
+    <table class="data-table" id="cronTable">
+      <thead>
+        <tr>
+          <th>任务名称</th>
+          <th>Cron 表达式</th>
+          <th>上次执行</th>
+          <th>状态</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody id="cronTableBody">
+        <!-- 由JS动态渲染 -->
+      </tbody>
+    </table>
+    <div class="pagination" id="cronPagination"></div>
+  </div>
+</div>

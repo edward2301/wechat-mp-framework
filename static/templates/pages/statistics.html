@@ -1,0 +1,29 @@
+<div class="page-header">
+  <h2 class="page-title">数据统计</h2>
+</div>
+<div class="stats-filter">
+  <label>日期范围：</label>
+  <input type="date" id="statsStartDate" value="{{startDate}}">
+  <span>至</span>
+  <input type="date" id="statsEndDate" value="{{endDate}}">
+  <button class="btn btn-primary btn-sm" id="statsRefreshBtn">刷新</button>
+</div>
+<div id="statsOverview"></div>
+<div class="chart-container">
+  <div class="chart-header"><span class="chart-title">用户趋势</span></div>
+  <div id="chartUserTrend" class="chart-box"></div>
+</div>
+<div class="chart-container">
+  <div class="chart-header"><span class="chart-title">消息趋势</span></div>
+  <div id="chartMsgTrend" class="chart-box"></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+  <div class="chart-container">
+    <div class="chart-header"><span class="chart-title">性别分布</span></div>
+    <div id="chartGender" class="chart-box chart-box-sm"></div>
+  </div>
+  <div class="chart-container">
+    <div class="chart-header"><span class="chart-title">消息类型分布</span></div>
+    <div id="chartMsgType" class="chart-box chart-box-sm"></div>
+  </div>
+</div>
